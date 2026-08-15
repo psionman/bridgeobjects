@@ -1,0 +1,22 @@
+% PBN 2.1
+% EXPORT
+% Content-type: text/pbn; charset=ISO-8859-1
+% Creator: bridgeobjects
+
+[Event "ACBL International Fund Game"]
+[Site "West Palm Beach FL:Palm Beach Bridge Studio"]
+[Date "2026.01.17"]
+[Board "8"]
+[West "Stansby"]
+[North "Wolff"]
+[East "Martel"]
+[South "Hamman"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:A8765.QT.K9.AT87 J42.AJ7632.J.632 QT3.85.Q86.KQJ54 K9.K94.AT75432.9"]
+[Scoring "?"]
+[Declarer "N"]
+[Contract "5HX"]
+[Result "?"]
+[Auction "['[Auction "W"]', '1S 2H 2S 4D', '4S Pass Pass 5H', 'X Pass Pass Pass', '']"]
+[Play "[]"]
