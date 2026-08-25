@@ -17,7 +17,6 @@ from .suit import Clubs, Diamonds, Hearts, Spades, Suit
 
 __all__ = ["Hand"]
 
-
 CANDIDATES_4441 = {"S": SUITS["H"], "H": SUITS["S"], "D": SUITS["H"], "C": SUITS["S"]}
 
 RANK_ORDER = "AKQJT98765432"

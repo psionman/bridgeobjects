@@ -1,10 +1,10 @@
 [project]
 name = "bridgeobjects"
-version = "0.1.34"
+version = "0.1.35"
 requires-python = "==3.13.*"
 description = "Objects used in bridge games, for example, board, hand, bid or a contract."
 authors = [
-    { name = "Jeff", email = "<jeffwatkins2000@gmail.com>" },
+    { name = "Jeff", email = "jeffwatkins2000@gmail.com" },
 ]
 readme = "README.md"
 include = [
