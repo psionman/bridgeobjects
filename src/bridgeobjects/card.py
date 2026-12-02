@@ -1,13 +1,12 @@
 """The Card class for the bridgeobjects package."""
 
-
-from .constants import SUIT_NAMES, RANKS, SUITS
+from .constants import RANKS, SUIT_NAMES, SUITS
 from .suit import Suit
 
-__all__ = ['Card']
+__all__ = ["Card"]
 
 
-class Card(object):
+class Card:
     """
     A card object for the bridgeobjects module.
 
@@ -37,25 +36,13 @@ class Card(object):
         assert Card('AS') > Card('TS')
 
     A card's value is based on A=13, K=12, etc.
-"""
+    """
 
     def __init__(self, name: str, suit_name: str | None = None):
         """Create the card class."""
-        if suit_name:
-            name = name + suit_name
-        if name[:2] == '10':
-            name = f'T{name[2]}'
-        if len(name) != 2:
-            err_msg = 'Card name must contain precisely 2 characters'
-            raise ValueError(f'{err_msg}: "{name}"')
-        elif name[0] not in RANKS:
-            raise ValueError(f'Invalid rank in card: "{name}"')
-        elif name[1] not in SUIT_NAMES:
-            raise ValueError(f'Invalid suit in card: "{name}"')
-
-        self._name = name
-        self._rank = name[0]
-        self._suit_name = name[1]
+        self._name = self._get_card_name(name, suit_name)
+        self._rank = self._name[0]
+        self._suit_name = self._name[1]
 
         self.image = None
         self.bitmap = None
@@ -63,8 +50,29 @@ class Card(object):
         self._value = RANKS.index(self._rank)
         self._order = (13 * SUIT_NAMES.index(self._suit_name)) + self._value
         self._is_honour = self._value >= 10
-        self._high_card_points = max(0, self._value-9)
-        self.play_note_index = ''
+        self._high_card_points = max(0, self._value - 9)
+        self.play_note_index = ""
+
+    def _get_card_name(self, name: str, suit_name: str = "") -> str:
+        if not suit_name:
+            suit_name = ""
+        name = name + suit_name
+
+        if name[0] in SUITS:
+            tmp_suit = name[0]
+            rank = name[1:]
+            name = rank + tmp_suit
+
+        if name[:2] == "10":
+            name = f"T{name[2]}"
+        if len(name) != 2:
+            err_msg = "Card name must contain precisely 2 characters"
+            raise ValueError(f'{err_msg}: "{name}"')
+        elif name[0] not in RANKS:
+            raise ValueError(f'Invalid rank in card: "{name}"')
+        elif name[1] not in SUIT_NAMES:
+            raise ValueError(f'Invalid suit in card: "{name}"')
+        return name
 
     def __eq__(self, other) -> bool:
         return self._name == other.name
@@ -138,9 +146,9 @@ class Card(object):
     @property
     def suit_name(self) -> str:
         """
-            The card's suit name.
+        The card's suit name.
 
-            Returns the card's suit name (e.g. "S" or "D") as a string.
+        Returns the card's suit name (e.g. "S" or "D") as a string.
         """
         return self._suit_name
 

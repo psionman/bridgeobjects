@@ -154,7 +154,7 @@ class Hand:
 
     def __str__(self) -> str:
         lines = []
-        for suit in list(SUITS):
+        for suit in reversed(list(SUITS)):
             ranks = [card.name[0] for card in self.cards if card.name[1] == suit]
             ranks.sort(key=RANK_ORDER.index)
             ranks_str = " ".join(ranks) if ranks else "—"
@@ -200,6 +200,11 @@ class Hand:
         too few or too many cards, or duplicate cards.
         """
         return self._check_is_valid()
+
+    @property
+    def pbn_string(self) -> str:
+        """Return the hand as a PBN string."""
+        return self._get_pbn_string()
 
     @property
     def spades(self) -> int:
@@ -913,9 +918,7 @@ class Hand:
 
     def _get_rule_of_n(self, points: int) -> bool:
         """Return True if hand meets the Rule of Nineteen or Twenty."""
-        if self.high_card_points + self._shape[0] + self._shape[1] >= points:
-            return True
-        return False
+        return self.high_card_points + self._shape[0] + self._shape[1] >= points
 
     def _get_suit_points(self, suit: Suit | Denomination | str) -> int:
         """Return the high card points for the suit."""
@@ -925,9 +928,8 @@ class Hand:
             suit_name = suit.name
 
         for card in self._cards:
-            if card.suit.name == suit_name:
-                if card.value >= 10:
-                    suit_points += card.value - 9
+            if card.suit.name == suit_name and card.value >= 10:
+                suit_points += card.value - 9
         return suit_points
 
     def _get_rule_of_fourteen(self, suit: Suit) -> bool:
@@ -944,9 +946,8 @@ class Hand:
         """Return True if the the hand has A, K, Q, J. in 'suit'"""
         honours = 0
         for card in self._cards:
-            if card.suit.name == suit.name:
-                if card.value >= 10:
-                    honours += 1
+            if card.suit.name == suit.name and card.value >= 10:
+                honours += 1
         return honours == 4
 
     def _get_pbn_string(self) -> str:

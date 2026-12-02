@@ -1,5 +1,10 @@
 # Version  history for bridgeobjects
 
+## Version 0.1.36 - 26 November 2026
+1. Add Role enum
+2. Allow card names like 'DQ' (denomination + rank)
+3. Refactor contract _analyse_auction
+
 ## Version 0.1.35 - 25 August 2026
 1. Add card images
 
@@ -10,7 +15,6 @@
 1. Display __str__
 
 ## 0.1.32 - 24 July 2025
-
 1. Reorganise for uv
 
 ## 0.1.32 - 21 July 2025
@@ -245,6 +249,3 @@
 ## 0.0.0 -
 
 1. Created and uploaded
-
-
-

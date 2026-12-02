@@ -1,19 +1,19 @@
 """Helper functions for parsing pbn strings."""
 
 import re
-from datetime import datetime, date
 from dataclasses import dataclass
+from datetime import date, datetime
 
-from .event import Event
-from .board import Board
-from .contract import Contract
+from ._file_constants import PBN_CALL_CONVERSION
 from .auction import Auction
-from .hand import Hand
+from .board import Board
 from .call import Call
 from .constants import CALLS, SEATS, VULNERABLE
-from ._file_constants import PBN_CALL_CONVERSION
+from .contract import Contract
+from .event import Event
+from .hand import Hand
 
-TODAY = datetime.now().strftime('%Y%m%D')
+TODAY = datetime.now().strftime("%Y%m%D")
 
 
 def parse_pbn(file_lines: list[str]) -> list[Event]:
@@ -22,36 +22,36 @@ def parse_pbn(file_lines: list[str]) -> list[Event]:
 
 
 @dataclass
-class PbnBoard():
+class PbnBoard:
     def __init__(self) -> None:
-        self.event: str = ''
-        self.event_name: str = ''
-        self.site: str = ''
-        self.date: str = ''
-        self.board: str = ''
-        self.west: str = ''
-        self.north: str = ''
-        self.east: str = ''
-        self.south: str = ''
-        self.dealer: str = ''
-        self.vulnerable: str = ''
-        self.deal: str = ''
-        self.scoring: str = ''
-        self.declarer: str = ''
-        self.contract: str = ''
-        self.result: str = ''
+        self.event: str = ""
+        self.event_name: str = ""
+        self.site: str = ""
+        self.date: str = ""
+        self.board: str = ""
+        self.west: str = ""
+        self.north: str = ""
+        self.east: str = ""
+        self.south: str = ""
+        self.dealer: str = ""
+        self.vulnerable: str = ""
+        self.deal: str = ""
+        self.scoring: str = ""
+        self.declarer: str = ""
+        self.contract: str = ""
+        self.result: str = ""
 
-        self.tag: str = ''
-        self.number: str = ''
-        self.deal_id: str = ''
-        self.description: str = ''
-        self.french_mp: str = ''
-        self.generator: str = ''
-        self.hidden: str = ''
-        self.room: str = ''
-        self.termination: str = ''
-        self.score: str = ''
-        self.event_date: str = ''
+        self.tag: str = ""
+        self.number: str = ""
+        self.deal_id: str = ""
+        self.description: str = ""
+        self.french_mp: str = ""
+        self.generator: str = ""
+        self.hidden: str = ""
+        self.room: str = ""
+        self.termination: str = ""
+        self.score: str = ""
+        self.event_date: str = ""
 
         self.auction: list = []
         self.auction_notes: list = []
@@ -59,12 +59,12 @@ class PbnBoard():
         self.play_notes: list = []
 
 
-class PbnFile():
+class PbnFile:
     def __init__(self, lines: list) -> None:
+        self.pbn_board = PbnBoard()
         self.events = []
         self.events_holder = {}
-        self.current_event_name = ''
-        self.pbn_board = None
+        self.current_event_name = ""
         self.pbn_boards = []
         self.event_number = 0
         self.string_fields = self._get_string_fields()
@@ -73,45 +73,44 @@ class PbnFile():
         # self.play = []
 
         # Execute
+
         self._parse_file_lines(lines)
         self._build_events()
 
     def _get_string_fields(self) -> dict:
         return {
-            'Event': 'event_name',
-            'Site': 'site',
-            'Date': 'date',
-            'Board': 'board',
-            'West': 'west',
-            'North': 'north',
-            'East': 'east',
-            'South': 'south',
-            'Dealer': 'dealer',
-            'Vulnerable': 'vulnerable',
-            'Deal': 'deal',
-            'Scoring': 'scoring',
-            'Declarer': 'declarer',
-            'Contract': 'contract',
-            'Result': 'result',
-
-            'DealId': 'deal_id',
-            'Description': 'description',
-            'EventDate': 'event_date',
-            'Generator': 'generator',
-            'Tag': 'tag',
-
+            "Event": "event_name",
+            "Site": "site",
+            "Date": "date",
+            "Board": "board",
+            "West": "west",
+            "North": "north",
+            "East": "east",
+            "South": "south",
+            "Dealer": "dealer",
+            "Vulnerable": "vulnerable",
+            "Deal": "deal",
+            "Scoring": "scoring",
+            "Declarer": "declarer",
+            "Contract": "contract",
+            "Result": "result",
+            "DealId": "deal_id",
+            "Description": "description",
+            "EventDate": "event_date",
+            "Generator": "generator",
+            "Tag": "tag",
             # 'FrenchMP': 'french_mp',
             # 'Hidden': 'hidden',
             # 'Room': 'room',
             # 'Termination': 'termination',
         }
 
-    def _set_state(self, activate: str = '') -> None:
+    def _set_state(self, activate: str = "") -> None:
         states = {
-            'Auction': 'auction_state',
-            'Play': 'play_state',
-            'Board': 'board_state',
-            'Result': 'result_table',
+            "Auction": "auction_state",
+            "Play": "play_state",
+            "Board": "board_state",
+            "Result": "result_table",
         }
         for key, state in states.items():
             setattr(self, state, False)
@@ -129,14 +128,16 @@ class PbnFile():
             self._parse_line(tag, value, line)
 
     def _parse_line(self, tag: str, value: str, line: str) -> None:
-        if tag == 'Event':
+        if tag == "Event":
             self.pbn_board = PbnBoard()
             self.pbn_boards.append(self.pbn_board)
 
             self.event_name = value
             setattr(self.pbn_board, self.string_fields[tag], value)
 
-        elif tag == 'Board':
+        elif tag == "Board":
+            if self.pbn_board not in self.pbn_boards:
+                self.pbn_boards.append(self.pbn_board)
             self.pbn_board.number = value
             self.pbn_board.auction = []
             self.pbn_board.auction_notes = []
@@ -146,17 +147,17 @@ class PbnFile():
         elif tag in self.string_fields:
             setattr(self.pbn_board, self.string_fields[tag], value)
 
-        elif tag in {'Auction', 'Play'}:
+        elif tag in {"Auction", "Play"}:
             self._set_state(tag)
 
         if self.auction_state:
-            if tag != 'Note':
+            if tag != "Note":
                 self.pbn_board.auction.append(line)
             else:
                 self.pbn_board.auction_notes.append(value)
 
         if self.play_state:
-            if tag != 'Note':
+            if tag != "Note":
                 self.pbn_board.play.append(line)
             else:
                 self.pbn_board.play_notes.append(value)
@@ -164,12 +165,11 @@ class PbnFile():
     def _build_events(self):
         for pbn_board in self.pbn_boards:
             event = self._get_event(pbn_board)
-
-            if pbn_board.event_date:
-                event.date = self.parse_date(pbn_board.event_date)
+            if event not in self.events:
+                self.events.append(event)
 
             if not pbn_board.deal_id:
-                pbn_board.deal_id = f'{event.id}:{len(event.boards)+1}'
+                pbn_board.deal_id = f"{event.id}:{len(event.boards) + 1}"
 
             board = self._build_board(pbn_board)
             board.event = event
@@ -185,21 +185,21 @@ class PbnFile():
             return self.events_holder[event_name]
 
         event = Event(event_name)
-        event.date = self.parse_date(pbn_board.date)
+        event.date = self._get_date(pbn_board)
         self.events_holder[event_name] = event
         self.events.append(event)
         return event
 
     def _get_event_name(self, event_name: str) -> str:
         if event_name:
-            self.current_event_name = ''
+            self.current_event_name = ""
             return event_name
 
         if self.current_event_name:
             return self.current_event_name
 
         self.event_number += 1
-        self.current_event_name = f'{TODAY} - {self.event_number}'
+        self.current_event_name = f"{TODAY} - {self.event_number}"
         return self.current_event_name
 
     def _build_board(self, pbn_board: PbnBoard) -> Board:
@@ -209,18 +209,19 @@ class PbnFile():
         board.number = pbn_board.number
         board.deal_id = pbn_board.deal_id
         board.site = pbn_board.site
-        board.date = self.parse_date(pbn_board.date)
+        board.date = self._get_date(pbn_board)
         board.west = pbn_board.west
         board.north = pbn_board.north
         board.east = pbn_board.east
         board.south = pbn_board.south
         board.dealer = pbn_board.dealer
-        board.vulnerable = (pbn_board.vulnerable
-                            if pbn_board.vulnerable in VULNERABLE else 'None')
+        board.vulnerable = (
+            pbn_board.vulnerable if pbn_board.vulnerable in VULNERABLE else "None"
+        )
         board.hands = self._get_deal(pbn_board)
         board.scoring_method = pbn_board.scoring
         board.contract = self._contract_handler(board, pbn_board)
-        board.contract.declarer == pbn_board.declarer
+        board.contract.declarer = pbn_board.declarer
         board.description = pbn_board.description
         return board
 
@@ -233,35 +234,44 @@ class PbnFile():
         """Return the tag and value from a pbn text line."""
         # example pbn line: [Vulnerable "None"]
         line = line.strip()
-        space_at = line.find(' ')
+        space_at = line.find(" ")
         tag = line[1:space_at]
-        value = line[space_at + 1:]
+        value = line[space_at + 1 :]
         value = value[:-1]
-        value = value.replace('"', '')
+        value = value.replace('"', "")
         return (tag, value)
 
     def _contract_handler(self, board: Board, pbn_board: PbnBoard) -> Contract:
         value = pbn_board.contract
         contract = Contract()
-        if not value or value == '?':
+        if not value or value == "?":
             return contract
 
-        if value.endswith('XX'):
-            value = value.replace('XX', 'R')
-        elif value.endswith('X'):
-            value = value.replace('X', 'D')
+        if value.endswith("XX"):
+            value = value.replace("XX", "R")
+        elif value.endswith("X"):
+            value = value.replace("X", "D")
         contract.name = value
         return contract
 
     def parse_date(self, value: str) -> date:
         """Return a datetime date object from a pbn date string."""
         # example date value: 2018.02.26
-        is_valid = re.search("[0-9]{4}.[\0-9]{2}.[0-9]{2}", value)
-        if not is_valid:
+        match = re.fullmatch(r"(\d{4})\.(\d{2})\.(\d{2})", value)
+        if not match:
             return None
-        date_str = value.split('.')
-        date_list = list(map(int, date_str))
-        return date(date_list[0], date_list[1], date_list[2])
+        try:
+            return date(*map(int, match.groups()))
+        except ValueError:
+            return None
+
+    def _get_date(self, pbn_board: PbnBoard) -> date:
+        """Return the Date tag, else EventDate, else today's date."""
+        return (
+            self.parse_date(pbn_board.date)
+            or self.parse_date(pbn_board.event_date)
+            or date.today()
+        )
 
     def _get_deal(self, pbn_board: PbnBoard) -> dict[object, Hand]:
         """Return a list of hands from a pbn deal string."""
@@ -300,7 +310,7 @@ class PbnFile():
             self._handle_auction_call(auction, element)
 
         for note in pbn_board.auction_notes:
-            note_as_list = note.split(':')
+            note_as_list = note.split(":")
             auction.notes[note_as_list[0]] = note_as_list[1]
         return auction
 
@@ -308,16 +318,16 @@ class PbnFile():
         if element in PBN_CALL_CONVERSION:
             element = PBN_CALL_CONVERSION[element]
 
-        if element == '-':
+        if element == "-":
             pass
-        elif element == 'A':
-            passes = [Call('P')] * 4
+        elif element == "A":
+            passes = [Call("P")] * 4
             auction.calls = passes
         elif element in CALLS:
             auction.calls.append(Call(element))
-            auction.note_keys.append('')
-        elif element.startswith('='):
+            auction.note_keys.append("")
+        elif element.startswith("="):
             auction.note_keys.pop(-1)
-            auction.note_keys.append(element.replace('=', ''))
+            auction.note_keys.append(element.replace("=", ""))
         else:
-            raise ValueError(f'invalid element in calls: {element}')
+            raise ValueError(f"invalid element in calls: {element}")

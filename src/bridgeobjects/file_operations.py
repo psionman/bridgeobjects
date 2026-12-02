@@ -1,16 +1,23 @@
 """Provide file load and save functionality for PBN, RBN and lin formats."""
 
+__all__ = [
+    "create_pbn_board",
+    "load_lin",
+    "load_pbn",
+    "load_rbn",
+    "parse_lin",
+    "parse_pbn",
+    "pbn_as_text",
+    "save_pbn",
+    "save_rbn",
+]
 
-__all__ = ['load_pbn', 'save_pbn', 'pbn_as_text', 'load_lin', 'load_rbn',
-           'parse_pbn', 'parse_lin', 'save_rbn', 'create_pbn_board']
-
-from .event import Event
-from ._parse_pbn_string import parse_pbn
-from ._create_pbn_string import (
-    create_pbn_event_list, create_pbn_board, _write_file)
+from ._create_pbn_string import _write_file, create_pbn_board, create_pbn_event_list
 from ._create_rbn_string import create_rbn_list
-from ._parse_rbn_string import parse_rbn
 from ._parse_lin_string import parse_lin
+from ._parse_pbn_string import parse_pbn
+from ._parse_rbn_string import parse_rbn
+from .event import Event
 
 
 def load_pbn(path: str) -> list[Event]:
@@ -54,9 +61,9 @@ def _get_file_text(path: str) -> list[str]:
     try:
         with open(path, "r") as pbn_file:
             raw_text = pbn_file.read()
-            raw_text = raw_text.replace(chr(13), '')
-            raw_text = raw_text.replace('\r', '')
-            file_text = raw_text.split('\n')
+            raw_text = raw_text.replace(chr(13), "")
+            raw_text = raw_text.replace("\r", "")
+            file_text = raw_text.split("\n")
     except FileNotFoundError as error:
-        raise FileNotFoundError(f'{path} is not a file') from error
+        raise FileNotFoundError(f"{path} is not a file") from error
     return file_text

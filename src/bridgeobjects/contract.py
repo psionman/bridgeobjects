@@ -2,24 +2,38 @@
 
 import json
 
-from .denomination import Denomination
-from .call import Call
-from .suit import Suit
 from .auction import Auction
+from .call import Call
 from .constants import (
-    CONTRACTS, SEATS, SUITS,
-    UNDER_TRICK_POINTS, UNDER_TRICK_POINTS_DOUBLED,
-    UNDER_TRICK_POINTS_REDOUBLED, CONTRACT_POINTS, CONTRACT_POINTS_DOUBLED,
-    CONTRACT_POINTS_REDOUBLED, OVER_TRICK_POINTS, OVER_TRICK_POINTS_DOUBLED,
-    OVER_TRICK_POINTS_REDOUBLED, PART_GAME_BONUS, GAME_BONUS,
-    CONTRACT_THRESHOLD, DOUBLED_BONUS, REDOUBLED_BONUS,
-    SLAM_LEVEL, GRAND_SLAM_LEVEL, SLAM_BONUS, GRAND_SLAM_BONUS
-    )
+    CONTRACT_POINTS,
+    CONTRACT_POINTS_DOUBLED,
+    CONTRACT_POINTS_REDOUBLED,
+    CONTRACT_THRESHOLD,
+    CONTRACTS,
+    DOUBLED_BONUS,
+    GAME_BONUS,
+    GRAND_SLAM_BONUS,
+    GRAND_SLAM_LEVEL,
+    OVER_TRICK_POINTS,
+    OVER_TRICK_POINTS_DOUBLED,
+    OVER_TRICK_POINTS_REDOUBLED,
+    PART_GAME_BONUS,
+    REDOUBLED_BONUS,
+    SEATS,
+    SLAM_BONUS,
+    SLAM_LEVEL,
+    SUITS,
+    UNDER_TRICK_POINTS,
+    UNDER_TRICK_POINTS_DOUBLED,
+    UNDER_TRICK_POINTS_REDOUBLED,
+)
+from .denomination import Denomination
+from .suit import Suit
 
-__all__ = ['Contract']
+__all__ = ["Contract"]
 
 
-class Contract(object):
+class Contract:
     """
     A Contract object for the bridgeobjects module.
 
@@ -37,8 +51,9 @@ class Contract(object):
     It is also identified (if appropriate) as either major, minor or no trumps.
     """
 
-    def __init__(self, name: str = '', declarer: str = '',
-                 auction: Auction | None = None):
+    def __init__(
+        self, name: str = "", declarer: str = "", auction: Auction | None = None
+    ):
         self._initialise(name, declarer, auction)
 
     def _initialise(self, name, declarer, auction=None):
@@ -61,7 +76,7 @@ class Contract(object):
             self._trump_suit = None if self._is_nt else self._denomination.name
         else:
             self._trump_suit = None
-            self._call = Call('')
+            self._call = Call("")
 
         # Level
         if self._name:
@@ -75,14 +90,14 @@ class Contract(object):
 
     def __repr__(self) -> str:
         """Return the repr string for the object."""
-        name = f'{self._call.name}'
+        name = f"{self._call.name}"
         if self._modifier:
-            name = '{self._call.name} {self._modifier}'
+            name = "{self._call.name} {self._modifier}"
         return f'Contract("{name}", "{self._declarer}")'
 
     def __str__(self) -> str:
         """Return the str string for the object."""
-        return f'Contract. {self._call.name} by {self._declarer}'
+        return f"Contract. {self._call.name} by {self._declarer}"
 
     def _is_game_level(self) -> bool:
         """Return True if the  contract is at or above game level."""
@@ -100,36 +115,36 @@ class Contract(object):
     @staticmethod
     def _get_name_and_modifier(name: str) -> tuple[str, str]:
         """Return the name and modifier from the name parameter."""
-        if name and name != 'None':
-            if len(name) >= 3 and name[-1] in 'DR':
+        if name and name != "None":
+            if len(name) >= 3 and name[-1] in "DR":
                 return (name[:-1], name[-1])
-            return (name, '')
-        return ('', '')
+            return (name, "")
+        return ("", "")
 
     @property
     def doubled(self) -> bool:
-        if self._modifier == 'D':
+        if self._modifier == "D":
             self._doubled = True
         return self._doubled
 
     @doubled.setter
     def doubled(self, value: bool) -> None:
-        self._modifier = ''
+        self._modifier = ""
         if value:
-            self._modifier = 'D'
+            self._modifier = "D"
         self._doubled = value
 
     @property
     def redoubled(self) -> bool:
-        if self._modifier == 'R':
+        if self._modifier == "R":
             self._redoubled = True
         return self._redoubled
 
     @redoubled.setter
     def redoubled(self, value: bool) -> None:
-        self._modifier = ''
+        self._modifier = ""
         if value:
-            self._modifier = 'R'
+            self._modifier = "R"
         self._redoubled = value
 
     @property
@@ -138,15 +153,15 @@ class Contract(object):
 
     @modifier.setter
     def modifier(self, value) -> None:
-        if value and value not in 'DR':
-            assert False, 'Invalid modifier'
+        if value and value not in "DR":
+            assert False, "Invalid modifier"
 
         self._doubled = False
         self._redoubled = False
-        if value == 'D':
+        if value == "D":
             self._doubled = True
             self._redoubled = False
-        elif value == 'R':
+        elif value == "R":
             self._doubled = False
             self._redoubled = True
         self._modifier = value
@@ -173,7 +188,7 @@ class Contract(object):
     @property
     def name(self) -> str:
         """Return the name value."""
-        return f'{self._name}{self.modifier}'
+        return f"{self._name}{self.modifier}"
 
     @name.setter
     def name(self, value: str):
@@ -202,13 +217,12 @@ class Contract(object):
             if value in CONTRACTS:
                 value = Call(value)
             else:
-                raise ValueError(f'{value} is not a valid Call')
+                raise ValueError(f"{value} is not a valid Call")
         elif not isinstance(value, Call):
-            raise TypeError(f'{value} is not a Call')
+            raise TypeError(f"{value} is not a Call")
         self._call = value
         self._denomination = self._get_denomination(value.name)
-        self._is_nt = (self._denomination.is_nt or
-                       self._denomination.is_no_trumps)
+        self._is_nt = self._denomination.is_nt or self._denomination.is_no_trumps
 
     @property
     def trump_suit(self) -> Suit | None:
@@ -221,7 +235,7 @@ class Contract(object):
         if isinstance(value, str) and value in SUITS:
             value = SUITS[value]
         elif not isinstance(value, Suit):
-            raise TypeError(f'{value} is not a suit.')
+            raise TypeError(f"{value} is not a suit.")
         self._denomination = Denomination(value.name)
         self._trump_suit = value
 
@@ -263,43 +277,46 @@ class Contract(object):
         """Return True if the contact name is valid."""
         if not name:
             return True
-        if len(name) >= 3 and name[-1] in 'DR':
+        if len(name) >= 3 and name[-1] in "DR":
             name = name[:-1]
         if name not in CONTRACTS:
-            raise ValueError(f'{name} is not a valid contract')
+            raise ValueError(f"{name} is not a valid contract")
         return True
 
     @staticmethod
     def _get_denomination(name: str) -> Denomination:
         """Return the denomination of the contract."""
         if not name:
-            return ''
-        if name[1:3] == 'NT':
-            return Denomination('NT')
+            return ""
+        if name[1:3] == "NT":
+            return Denomination("NT")
         return Denomination(name[1])
 
     def _analyse_auction(self, auction: Auction | None) -> Auction | None:
         """Generate name and declarer from auction and return auction."""
-        if auction:
-            if auction.calls and auction.first_caller:
-                if (self._three_final_passes(auction.calls) and
-                        not self._passed_out(auction.calls)):
-                    dealer_index = SEATS.index(auction.first_caller)
+        if (
+            auction
+            and auction.calls
+            and auction.first_caller
+            and self._three_final_passes(auction.calls)
+            and not self._passed_out(auction.calls)
+        ):
+            dealer_index = SEATS.index(auction.first_caller)
 
-                    auction_calls = [call for call in auction.calls]
-                    auction_calls.reverse()
-                    for call in auction_calls:
-                        if call.is_value_call:
-                            break
+            auction_calls = [call for call in auction.calls]
+            auction_calls.reverse()
+            for call in auction_calls:
+                if call.is_value_call:
+                    break
 
-                    denomination = call.denomination
-                    for index, check_call in enumerate(auction.calls):
-                        if check_call.denomination == denomination:
-                            break
-                    declarer_index = (dealer_index + index) % 4
-                    self._declarer = SEATS[declarer_index]
-                    self._name = call.name
-                    return auction
+            denomination = call.denomination
+            for index, check_call in enumerate(auction.calls):
+                if check_call.denomination == denomination:
+                    break
+            declarer_index = (dealer_index + index) % 4
+            self._declarer = SEATS[declarer_index]
+            self._name = call.name
+            return auction
         return None
 
     @staticmethod
@@ -372,9 +389,9 @@ class Contract(object):
     def _game_bonus(self, vulnerable: bool, contract_points: int) -> int:
         """Return the points earned for the game in a made contract."""
         if vulnerable:
-            game_bonus = GAME_BONUS['vulnerable']
+            game_bonus = GAME_BONUS["vulnerable"]
         else:
-            game_bonus = GAME_BONUS['non-vulnerable']
+            game_bonus = GAME_BONUS["non-vulnerable"]
         if contract_points > 100 or self.game_level:
             return game_bonus
         return PART_GAME_BONUS
@@ -386,19 +403,19 @@ class Contract(object):
 
         if self.doubled:
             if vulnerable:
-                over_points = OVER_TRICK_POINTS_DOUBLED['vulnerable']
+                over_points = OVER_TRICK_POINTS_DOUBLED["vulnerable"]
             else:
-                over_points = OVER_TRICK_POINTS_DOUBLED['non-vulnerable']
+                over_points = OVER_TRICK_POINTS_DOUBLED["non-vulnerable"]
         elif self.redoubled:
             if vulnerable:
-                over_points = OVER_TRICK_POINTS_REDOUBLED['vulnerable']
+                over_points = OVER_TRICK_POINTS_REDOUBLED["vulnerable"]
             else:
-                over_points = OVER_TRICK_POINTS_REDOUBLED['non-vulnerable']
+                over_points = OVER_TRICK_POINTS_REDOUBLED["non-vulnerable"]
         else:
             over_points = OVER_TRICK_POINTS[name]
 
         if True:
-            for _ in range(declarer_tricks-CONTRACT_THRESHOLD-self.level):
+            for _ in range(declarer_tricks - CONTRACT_THRESHOLD - self.level):
                 score += over_points
         return score
 
@@ -406,23 +423,23 @@ class Contract(object):
         """Return the points earned for a slam."""
         if self.level == SLAM_LEVEL:
             if vulnerable:
-                return SLAM_BONUS['vulnerable']
+                return SLAM_BONUS["vulnerable"]
             else:
-                return SLAM_BONUS['non-vulnerable']
+                return SLAM_BONUS["non-vulnerable"]
         if self.level == GRAND_SLAM_LEVEL:
             if vulnerable:
-                return GRAND_SLAM_BONUS['vulnerable']
+                return GRAND_SLAM_BONUS["vulnerable"]
             else:
-                return GRAND_SLAM_BONUS['non-vulnerable']
+                return GRAND_SLAM_BONUS["non-vulnerable"]
         return 0
 
     def _contract_failed(self, declarer_tricks: int, vulnerable: bool):
         score = 0
         undertricks = self._target_tricks - declarer_tricks
         regime = self._get_regime()
-        points = self. _get_points_from_regime(regime, vulnerable)
+        points = self._get_points_from_regime(regime, vulnerable)
         for trick in range(undertricks):
-            if trick > len(points)-1:
+            if trick > len(points) - 1:
                 score -= points[-1]
             else:
                 score -= points[trick]
@@ -438,26 +455,26 @@ class Contract(object):
     @staticmethod
     def _get_points_from_regime(regime, vulnerable):
         if vulnerable:
-            return regime['vulnerable']
-        return regime['non-vulnerable']
+            return regime["vulnerable"]
+        return regime["non-vulnerable"]
 
     def to_json(self):
         """Return a json representation of the class."""
         context = {
-            'name': f'{self._call.name}{self._modifier}',
-            'declarer': self._declarer,
+            "name": f"{self._call.name}{self._modifier}",
+            "declarer": self._declarer,
         }
         return json.dumps(context)
 
     def from_json(self, json_str):
         """Construct and return the class from json input."""
-        name, declarer = '', ''
+        name, declarer = "", ""
         context = json.loads(json_str)
-        if 'name' in context:
-            name = context['name']
-            if name == 'None':
+        if "name" in context:
+            name = context["name"]
+            if name == "None":
                 name = None
-        if 'declarer' in context:
-            declarer = context['declarer']
+        if "declarer" in context:
+            declarer = context["declarer"]
         self._initialise(name, declarer)
         return self

@@ -1,21 +1,28 @@
 """The Board class for the bridgeobjects package."""
 
-from datetime import datetime
 import re
+from datetime import datetime
 
-from .card import Card
-from .hand import Hand
-from .auction import Auction
-from .contract import Contract
-from .trick import Trick
 from ._create_pbn_string import create_pbn_board
+from .auction import Auction
+from .card import Card
+from .constants import (
+    CARD_NAMES,
+    DENOMINATION_NAMES,
+    RANKS,
+    SEATS,
+    SUIT_NAMES,
+    SUITS,
+    VULNERABLE,
+)
+from .contract import Contract
+from .hand import Hand
+from .trick import Trick
 
-from .constants import SEATS, RANKS, SUITS, VULNERABLE, SUIT_NAMES, CARD_NAMES, DENOMINATION_NAMES
-
-__all__ = ['Board']
+__all__ = ["Board"]
 
 
-class Board(object):
+class Board:
     """
     The board object for the bridgeobjects module.
 
@@ -31,8 +38,8 @@ class Board(object):
     """
 
     def __init__(
-            self, number: str | None = '',
-            hands: list[Hand] | dict[str, Hand] | None = None):
+        self, number: str | None = "", hands: list[Hand] | dict[str, Hand] | None = None
+    ):
         # identifier/board number: a positive integer (as string) under PBN but
         # can be any character combination under RPN.
 
@@ -43,17 +50,17 @@ class Board(object):
         if hands:
             self._get_hands(hands)
 
-        self._number = self._validate_number(number) or ''
-        self._dealer = ''    # must be in SEATS
+        self._number = self._validate_number(number) or ""
+        self._dealer = ""  # must be in SEATS
         self._dealer_index = -1
         self.event = None
         self.date = datetime.now().date()
-        self.north = ''
-        self.south = ''
-        self.west = ''
-        self.east = ''
-        self.result = ''
-        self._declarer = ''    # must be in SEATS
+        self.north = ""
+        self.south = ""
+        self.west = ""
+        self.east = ""
+        self.result = ""
+        self._declarer = ""  # must be in SEATS
         self._declarer_index = -1
         self._contract = Contract()
         self.auction = Auction()
@@ -61,22 +68,23 @@ class Board(object):
         self.NS_tricks = 0
         self.EW_tricks = 0
         self.play_notes: dict[str, str] = {}
-        self.description = ''
-        self.generator = ''
-        self.deal_id = ''
-        self.result = ''
-        self.scoring_method = ''
-        self.site = ''
-        self.vulnerable = ''  # must be in VULNERABLE.
+        self.description = ""
+        self.generator = ""
+        self.deal_id = ""
+        self.result = ""
+        self.scoring_method = ""
+        self.site = ""
+        self.vulnerable = ""  # must be in VULNERABLE.
         self.declarers_tricks = 0
         self.optimum_result_table = {
-            seat: {denomination: 0
-                   for denomination in DENOMINATION_NAMES} for seat in SEATS}
+            seat: {denomination: 0 for denomination in DENOMINATION_NAMES}
+            for seat in SEATS
+        }
 
     def _validate_number(self, number) -> str:
         if not number:
-            number = ''
-        if number and not re.fullmatch(r'[+-]?\d+', str(number)):
+            number = ""
+        if number and not re.fullmatch(r"[+-]?\d+", str(number)):
             raise TypeError()
         return str(number)
 
@@ -89,7 +97,7 @@ class Board(object):
         if isinstance(hands, list):
             hands = dict(enumerate(hands))
         if not isinstance(hands, dict):
-            raise TypeError('Hands must be a list or a  dict')
+            raise TypeError("Hands must be a list or a  dict")
 
         self._assign_hand_dicts(hands)
 
@@ -98,7 +106,7 @@ class Board(object):
             hands[3] = self.build_fourth_hand(hands)
         for key, hand in hands.items():
             if not isinstance(hand, Hand):
-                raise TypeError('Invalid hand', hand)
+                raise TypeError("Invalid hand", hand)
             (seat, index) = self._get_seat_from_key(key)
             self._hands[seat] = hand
             self._hands[index] = hand
@@ -113,12 +121,12 @@ class Board(object):
             return (key, SEATS.index(key))
         elif key in range(4):
             return (SEATS[key], key)
-        raise ValueError('Invalid hand key', key)
+        raise ValueError("Invalid hand key", key)
 
     def _get_hands_from_list(self, hands) -> None:
         for key, hand in enumerate(hands):
             if not isinstance(hand, Hand):
-                raise TypeError('item must be a Hand')
+                raise TypeError("item must be a Hand")
             self.hand_dict[key] = hand
             self.hand_dict[SEATS[key]] = hand
             self.hands_by_index[key] = hand
@@ -141,7 +149,7 @@ class Board(object):
 
     @number.setter
     def number(self, value: str) -> str:
-        if value and not re.fullmatch(r'[+-]?\d+', str(value)):
+        if value and not re.fullmatch(r"[+-]?\d+", str(value)):
             raise TypeError()
         self._number = str(value)
 
@@ -158,9 +166,9 @@ class Board(object):
     def vulnerable(self, value: str):
         """Set the vulnerable property to an allowed value."""
         if value and value not in VULNERABLE:
-            raise ValueError('f{value} not a valid value for vulnerable')
-        if value == 'All':
-            value = 'Both'
+            raise ValueError("f{value} not a valid value for vulnerable")
+        if value == "All":
+            value = "Both"
         self._vulnerable = value
 
     @property
@@ -176,7 +184,7 @@ class Board(object):
         """Set the declarer property to an allowed value."""
         assert value
         if value:
-            assert value in SEATS, 'invalid seat for declarer'
+            assert value in SEATS, "invalid seat for declarer"
             declarer_index = SEATS.index(value)
             self._declarer_index = declarer_index
         self._declarer = value
@@ -197,7 +205,7 @@ class Board(object):
             self._declarer = SEATS[value]
         else:
             value = -1
-            self._declarer = ''
+            self._declarer = ""
         self._declarer_index = value
 
     @property
@@ -215,8 +223,8 @@ class Board(object):
             return
         if value not in SEATS:
             self._dealer_index = -1
-            self._dealer = ''
-            raise ValueError(f'Not a valid seat, {value}')
+            self._dealer = ""
+            raise ValueError(f"Not a valid seat, {value}")
         self._dealer_index = SEATS.index(value)
         self._dealer = value
 
@@ -235,9 +243,9 @@ class Board(object):
             self._dealer = SEATS[value]
         else:
             if value:
-                self._dealer = ''
+                self._dealer = ""
                 self._dealer_index = -1
-                raise ValueError('Dealer index not in 0 to 3')
+                raise ValueError("Dealer index not in 0 to 3")
         self._dealer_index = value
 
     @property
@@ -273,7 +281,6 @@ class Board(object):
         if isinstance(hands, dict):
             self._assign_hand_dicts(hands)
 
-
     @property
     def hands_by_index(self) -> dict[int, Hand]:
         """Return a dict of hands keyed by index. 0 is N, etc."""
@@ -292,10 +299,10 @@ class Board(object):
             pack.extend([Card(rank, suit) for rank in RANKS[1:]])
         return pack
 
-    @staticmethod
     def build_fourth_hand(
-            existing_hands: dict[object, Hand] | dict[int, Hand] | None
-            ) -> Hand:
+        self,
+        existing_hands: dict[object, Hand] | dict[int, Hand] | None,
+    ) -> Hand:
         """Build the fourth hand based on the other three hands."""
         if not existing_hands:
             existing_hands = self.existing_hands
@@ -318,10 +325,7 @@ class Board(object):
     def board_to_pbn(self) -> list[str]:
         """Return a board as a list of strings in pbn format."""
         return create_pbn_board(self)
-        output = [
-            f'[Board "{self.deal_id}"]',
-            f'[Dealer "{self.dealer}"]'
-        ]
+        output = [f'[Board "{self.deal_id}"]', f'[Dealer "{self.dealer}"]']
         if self.description:
             output.append(f'[Description "{self.description}"]')
         if self.dealer:
@@ -344,14 +348,14 @@ class Board(object):
         output = [f'[Auction "{self.dealer}"]']
         bids = self._get_bid_list()
 
-        line = ''
+        line = ""
         for index, bid in enumerate(bids):
-            line = f'{line}{bid} '
+            line = f"{line}{bid} "
             if not (index + 1) % 4:
-                output .append(line.strip())
-                line = ''
+                output.append(line.strip())
+                line = ""
         if line:
-            output .append(line.strip())
+            output.append(line.strip())
         return output
 
     def _get_bid_list(self) -> list[str]:
@@ -359,12 +363,12 @@ class Board(object):
         bids = []
         for call in self.auction.calls:
             bid = call.name
-            if bid == 'P':
-                bid = 'Pass'
-            elif bid == 'D':
-                bid = 'X'
-            elif bid == 'R':
-                bid = 'XX'
+            if bid == "P":
+                bid = "Pass"
+            elif bid == "D":
+                bid = "X"
+            elif bid == "R":
+                bid = "XX"
             bids.append(bid)
         return bids
 
@@ -372,11 +376,11 @@ class Board(object):
         """Return the played tricks in PBN format."""
         output = [f'[Play "{self.tricks[0].leader}"]']
         for trick in self.tricks:
-            line = [f'{card.name[1]}{card.name[0]}' for card in trick.cards]
-            output.append(' '.join(line))
+            line = [f"{card.name[1]}{card.name[0]}" for card in trick.cards]
+            output.append(" ".join(line))
         return output
 
-    def pbn_hands(self, delimiter: str = ' ') -> str:
+    def pbn_hands(self, delimiter: str = " ") -> str:
         """Return a board's hands as a string in pbn format."""
         hands_list = []
         dealer_index = SEATS.index(self.dealer)
@@ -390,10 +394,10 @@ class Board(object):
                     suit_cards.extend(
                         card.rank
                         for card in hand.cards
-                        if card.name == ''.join([rank, suit_name])
+                        if card.name == f"{rank}{suit_name}"
                     )
-                hand_list.append(''.join(suit_cards))
-            hands_list.append('.'.join(hand_list))
+                hand_list.append("".join(suit_cards))
+            hands_list.append(".".join(hand_list))
         return delimiter.join(hands_list)
 
     # @property

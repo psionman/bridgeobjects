@@ -21,7 +21,10 @@ __all__ = [
     "SUIT_SYMBOLS",
     "VULNERABILITY",
     "VULNERABLE",
+    "Role",
 ]
+
+import enum
 
 from .suit import Clubs, Diamonds, Hearts, Spades
 
@@ -39,6 +42,14 @@ ROLES = {
     2: "Overcaller",
     3: "Advancer",
 }
+
+
+class Role(enum.Enum):
+    Opener = 0
+    Responder = 1
+    Overcaller = 2
+    Advancer = 3
+
 
 #: valid vulnerable values
 VULNERABLE = ["None", "NS", "EW", "Both", "All"]
@@ -144,7 +155,7 @@ def _make_cards_names() -> list[str]:
     card_names = []
     for rank in RANKS[1:]:
         for suit in SUITS:
-            card_names.append("".join([rank, suit]))
+            card_names.append(f"{rank}{suit}")
     return card_names
 
 
