@@ -10,6 +10,8 @@ __all__ = [
     "DISPLAY_SUIT_ORDER",
     "FULL_PACK",
     "HONOUR_POINTS",
+    "MODIFERS",
+    "PBN_STRING_FIELDS",
     "RANKS",
     "ROLES",
     "SEATS",
@@ -26,10 +28,12 @@ __all__ = [
 
 import enum
 
-from .suit import Clubs, Diamonds, Hearts, Spades
+from bridgeobjects.suit import Clubs, Diamonds, Hearts, Spades
 
 #: valid seats names at the bridge table
 SEATS = ["N", "E", "S", "W"]
+
+MODIFERS = "D R"
 
 #: valid roles for players
 ROLES = {
@@ -394,20 +398,34 @@ GRAND_SLAM_BONUS = {
     "vulnerable": 1500,
 }
 
-PBN_FIELDS = {
-    "Event": 0,
-    "Site": 1,
-    "Date": 2,
-    "Board": 3,
-    "West": 4,
-    "North": 5,
-    "East": 6,
-    "South": 7,
-    "Dealer": 8,
-    "Vulnerable": 9,
-    "Deal": 10,
-    "Scoring": 11,
-    "Declarer": 12,
-    "Contract": 13,
-    "Result": 15,
+
+PBN_STRING_FIELDS = {
+    "Event": "event",
+    "Site": "site",
+    "Date": "date",
+    "Board": "number",
+    "West": "west",
+    "North": "north",
+    "East": "east",
+    "South": "south",
+    "Dealer": "dealer",
+    "Vulnerable": "vulnerable",
+    "Deal": "deal",
+    # "Scoring": "scoring",
+    "Declarer": "declarer",
+    "Contract": "contract",
+    "Result": "result",
+    "DealId": "deal_id",
+    "Description": "description",
+    # "EventDate": "event_date",
+    "Generator": "generator",
+    # "Tag": "tag",
 }
+
+PBN_FILE_HEADER = [
+    "% PBN 2.1",
+    "% EXPORT",
+    "% Content-type: text/pbn; charset=ISO-8859-1",
+    "% Creator: bridgeobjects",
+    "",
+]

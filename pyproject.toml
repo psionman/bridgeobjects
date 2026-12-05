@@ -1,6 +1,6 @@
 [project]
 name = "bridgeobjects"
-version = "0.1.35"
+version = "0.1.36"
 requires-python = ">=3.11"
 description = "Objects used in bridge games, for example, board, hand, bid or a contract."
 authors = [
@@ -15,6 +15,7 @@ dependencies = [
     "packaging>=25.0",
     "pluggy>=1.6.0",
     "pygments>=2.19.2",
+    "python-dateutil>=4.0.0",
 ]
 
 [dependency-groups]

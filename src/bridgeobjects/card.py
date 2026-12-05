@@ -1,7 +1,7 @@
 """The Card class for the bridgeobjects package."""
 
-from .constants import RANKS, SUIT_NAMES, SUITS
-from .suit import Suit
+from bridgeobjects.constants import RANKS, SUIT_NAMES, SUITS
+from bridgeobjects.suit import Suit
 
 __all__ = ["Card"]
 

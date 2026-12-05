@@ -2,14 +2,14 @@
 
 import datetime
 
-from .event import Event
-from .board import Board
-from .hand import Hand
-from .call import Call
-from .contract import Contract
-from .auction import Auction
-from .constants import RANKS, SEATS
-from ._file_constants import PBN_VULNERABILITY_CONVERSION
+from bridgeobjects._file_constants import PBN_VULNERABILITY_CONVERSION
+from bridgeobjects.auction import Auction
+from bridgeobjects.board import Board
+from bridgeobjects.call import Call
+from bridgeobjects.constants import RANKS, SEATS
+from bridgeobjects.contract import Contract
+from bridgeobjects.event import Event
+from bridgeobjects.hand import Hand
 
 
 def parse_rbn(file_text: list[str]) -> list[Event]:
@@ -62,10 +62,12 @@ def parse_rbn(file_text: list[str]) -> list[Event]:
                 current_board_identifier = board_identifier
                 board = Board(board_identifier)
                 event.boards.append(board)
-                (board.north,
-                    board.south,
-                    board.west,
-                    board.east) = (north, south, west, east)
+                (board.north, board.south, board.west, board.east) = (
+                    north,
+                    south,
+                    west,
+                    east,
+                )
             board.site = event.site
             create_event = True
 
@@ -81,10 +83,10 @@ def parse_rbn(file_text: list[str]) -> list[Event]:
 
         # Board contract and declarer
         elif tag == "C":
-            raw_data = value.split(':')
+            raw_data = value.split(":")
             board.contract = _get_rbn_contract(raw_data[0])
-            if raw_data[1] == '?':
-                declarer = ''
+            if raw_data[1] == "?":
+                declarer = ""
             else:
                 declarer = raw_data[1]
             board.contract.declarer = declarer
@@ -92,10 +94,12 @@ def parse_rbn(file_text: list[str]) -> list[Event]:
         # Board players
         elif tag == "N":
             (north, south, west, east) = _parse_rbn_seats(value)
-            (board.north,
-             board.south,
-             board.west,
-             board.east) = (north, south, west, east)
+            (board.north, board.south, board.west, board.east) = (
+                north,
+                south,
+                west,
+                east,
+            )
 
     return events
 
@@ -165,7 +169,7 @@ def _build_fourth_rpn_hand(raw_hands: list[str]) -> list[str]:
     }
     # Create a list of cards used by other three hands.
     for hand in raw_hands[:-1]:
-        suit_cards = hand.split('.')
+        suit_cards = hand.split(".")
         for suit, cards in enumerate(suit_cards):
             for card in cards:
                 used_cards[suit].append(card)
@@ -178,8 +182,8 @@ def _build_fourth_rpn_hand(raw_hands: list[str]) -> list[str]:
     suit_names = []
     for index in range(4):
         suit_cards = last_hand[index]
-        suit_names.append(('').join(suit_cards))
-    fourth_hand = ('.').join(suit_names)
+        suit_names.append(("").join(suit_cards))
+    fourth_hand = (".").join(suit_names)
     raw_hands[3] = fourth_hand
     return raw_hands
 
@@ -195,20 +199,20 @@ def _parse_rbn_auction(value: str) -> Auction:
     pointer = 0
     calls = []
     while pointer < len(value):
-        if value[pointer] == 'P':
-            calls.append(Call('P'))
+        if value[pointer] == "P":
+            calls.append(Call("P"))
             pointer += 1
         elif value[pointer].isdigit():
-            calls.append(Call(value[pointer:pointer + 2]))
+            calls.append(Call(value[pointer : pointer + 2]))
             pointer += 2
-        elif value[pointer] in 'XD':
-            calls.append(Call('D'))
+        elif value[pointer] in "XD":
+            calls.append(Call("D"))
             pointer += 1
-        elif value[pointer] == 'R':
-            calls.append(Call('R'))
+        elif value[pointer] == "R":
+            calls.append(Call("R"))
             pointer += 1
-        elif value[pointer] == 'A':
-            calls.extend([Call('P'), Call('P'), Call('P')])
+        elif value[pointer] == "A":
+            calls.extend([Call("P"), Call("P"), Call("P")])
             pointer += 1
         else:
             pointer += 1

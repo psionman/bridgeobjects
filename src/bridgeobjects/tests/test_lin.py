@@ -1,15 +1,18 @@
 """A set of tests for the bridgeobjects lin file format."""
-from pathlib import Path
-import pytest
-from ..file_operations import load_lin
-from ..card import Card
 
-DATA_PATH = 'tests/test_data'
+from pathlib import Path
+
+import pytest
+
+from bridgeobjects.card import Card
+from bridgeobjects.file_operations import load_lin
+
 # LOAD_PATH = ''.join([DATA_PATH, 'pbn_input_file_1.pbn'])
 # events_loaded = load_pbn(LOAD_PATH)
 
 # Create a lin file from a pbn input to test saves
-INPUT_PATH = Path(DATA_PATH, 'lin_input_file_1.lin')
+DATA_PATH = Path(Path(__file__).parent, "test_data")
+INPUT_PATH = Path(DATA_PATH, "lin_input_file_1.lin")
 # SAVE_PATH = Path([DATA_PATH, 'pbn_output_file_1.pbn'])
 events_loaded = load_lin(INPUT_PATH)
 # save_pbn(rbn_events, SAVE_PATH)
@@ -19,31 +22,40 @@ events_loaded = load_lin(INPUT_PATH)
 def test_file_not_found():
     """Ensure file not found raises error."""
     with pytest.raises(FileNotFoundError):
-        load_lin('invalid_path')
+        load_lin("invalid_path")
 
 
-@pytest.mark.parametrize("events, expected", [
-    (events_loaded, 1),
-#     (events_saved, 1)
-])
+@pytest.mark.parametrize(
+    "events, expected",
+    [
+        (events_loaded, 1),
+        #     (events_saved, 1)
+    ],
+)
 def test_event_counts(events, expected):
     """Ensure that the correct number of events are loaded and saved."""
     assert len(events) == expected
 
 
-@pytest.mark.parametrize("event, expected", [
-    (events_loaded[0], 28),
-    # (events_saved[0], 1)
-])
+@pytest.mark.parametrize(
+    "event, expected",
+    [
+        (events_loaded[0], 28),
+        # (events_saved[0], 1)
+    ],
+)
 def test_lin_board_counts(event, expected):
     """Ensure that the number of boards created is correct."""
     assert len(event.boards) == expected
 
 
-@pytest.mark.parametrize("board, expected", [
-    (events_loaded[0].boards[3], 8),
-    # (events_saved[0].boards[0], 8)
-])
+@pytest.mark.parametrize(
+    "board, expected",
+    [
+        (events_loaded[0].boards[3], 8),
+        # (events_saved[0].boards[0], 8)
+    ],
+)
 def test_lin_hands_counts(board, expected):
     """Ensure that the number of hands created is correct."""
     assert len(board.hands) == expected
@@ -87,10 +99,13 @@ def test_lin_hands_counts(board, expected):
 #     assert event.scoring_method == expected
 
 
-@pytest.mark.parametrize("board, expected", [
-    (events_loaded[0].boards[3], "Board 4"),
-    # (events_saved[0].boards[0], "8")
-])
+@pytest.mark.parametrize(
+    "board, expected",
+    [
+        (events_loaded[0].boards[3], "Board 4"),
+        # (events_saved[0].boards[0], "8")
+    ],
+)
 def test_lin_board_identifier(board, expected):
     """Ensure that the board is constructed correctly: identifier."""
     assert board.identifier == expected
@@ -132,10 +147,13 @@ def test_lin_board_identifier(board, expected):
 #     assert board.west == expected
 
 
-@pytest.mark.parametrize("board, expected", [
-    (events_loaded[0].boards[3], "Both"),
-    # (events_saved[0].boards[0], "None")
-])
+@pytest.mark.parametrize(
+    "board, expected",
+    [
+        (events_loaded[0].boards[3], "Both"),
+        # (events_saved[0].boards[0], "None")
+    ],
+)
 def test_lin_board_vulnerable(board, expected):
     """Ensure that the board is constructed correctly: vulnerable."""
     assert board.vulnerable == expected
@@ -180,10 +198,10 @@ def test_lin_board_hands():
     assert Card("4D") in events_loaded[0].boards[3].hands[0].cards
     assert Card("9H") in events_loaded[0].boards[3].hands[1].cards
     assert Card("4S") in events_loaded[0].boards[3].hands[2].cards
-    assert Card("6D") in events_loaded[0].boards[3].hands['W'].cards
-    assert Card("4D") in events_loaded[0].boards[3].hands['N'].cards
-    assert Card("9H") in events_loaded[0].boards[3].hands['E'].cards
-    assert Card("4S") in events_loaded[0].boards[3].hands['S'].cards
+    assert Card("6D") in events_loaded[0].boards[3].hands["W"].cards
+    assert Card("4D") in events_loaded[0].boards[3].hands["N"].cards
+    assert Card("9H") in events_loaded[0].boards[3].hands["E"].cards
+    assert Card("4S") in events_loaded[0].boards[3].hands["S"].cards
 
     # assert Card("7C") in events_saved[0].boards[0].hands[3].cards
     # assert Card("7H") in events_saved[0].boards[0].hands[0].cards

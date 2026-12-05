@@ -1,12 +1,12 @@
 """The call object for the bridgeobjects module."""
 
-from .denomination import Denomination
-from .constants import CALLS
+from bridgeobjects.constants import CALLS
+from bridgeobjects.denomination import Denomination
 
-__all__ = ['Call']
+__all__ = ["Call"]
 
 
-class Call(object):
+class Call:
     """
     The call object for the bridgeobjects module.
 
@@ -31,28 +31,28 @@ class Call(object):
         assert Call('1NT') > Call('1S')
     """
 
-    def __init__(self, name: str = ''):
-        if name == 'X':
-            name = 'D'
-        if name == 'XX':
-            name = 'R'
+    def __init__(self, name: str = ""):
+        if name == "X":
+            name = "D"
+        if name == "XX":
+            name = "R"
 
         # TODO - why is X acceptable?
         # if name and name.replace('X', '') not in CALLS:
         #     raise ValueError(f'{name} is not a Call')
-        if name and name.replace('X', '') not in CALLS:
-            raise ValueError(f'{name} is not a Call')
+        if name and name.replace("X", "") not in CALLS:
+            raise ValueError(f"{name} is not a Call")
         self._name = name
         self._level = 0
-        self._denomination = Denomination('')
+        self._denomination = Denomination("")
         self._is_major = False
         self._is_minor = False
         self._is_no_trumps = False
         self._is_value_call = False
         self._is_suit_call = False
-        self._is_pass = name == 'P'
-        self._is_double = name == 'D'
-        self._is_redouble = name == 'R'
+        self._is_pass = name == "P"
+        self._is_double = name == "D"
+        self._is_redouble = name == "R"
         if name:
             if name[1:] in Denomination.SHORT_NAMES and len(name) <= 3:
                 self._denomination = Denomination(name[1:])
@@ -187,11 +187,14 @@ class Call(object):
 
     def _set_is_game(self) -> bool:
         """Return True if bid is at or above game level."""
-        if self._is_no_trumps and self._level >= 3:
-            return True
-        elif self._is_major and self._level >= 4:
-            return True
-        elif self._is_minor and self._level >= 5:
+        if (
+            self._is_no_trumps
+            and self._level >= 3
+            or self._is_major
+            and self._level >= 4
+            or self._is_minor
+            and self._level >= 5
+        ):
             return True
         else:
             return False

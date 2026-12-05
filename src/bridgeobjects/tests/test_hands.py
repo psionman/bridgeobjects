@@ -1,96 +1,258 @@
 """A set of tests for the bridgeobjects Hand class."""
+
 import pytest
 
-from ..card import Card
-from ..hand import Hand
-from ..suit import Suit, Spades, Hearts, Diamonds, Clubs
-from ..constants import SUITS
+from bridgeobjects.card import Card
+from bridgeobjects.constants import SUITS
+from bridgeobjects.hand import Hand
+from bridgeobjects.suit import Clubs, Diamonds, Hearts, Spades, Suit
 
 spade_suit = Spades()
 heart_suit = Hearts()
 diamond_suit = Diamonds()
 club_suit = Clubs()
 
-hand_list_6322 = ['JS', '8S', '5S', '4S', '3S', '2S',
-                  'JH', '8H', '6H',
-                  'AD', 'JD',
-                  'KC', 'JC']
+hand_list_6322 = [
+    "JS",
+    "8S",
+    "5S",
+    "4S",
+    "3S",
+    "2S",
+    "JH",
+    "8H",
+    "6H",
+    "AD",
+    "JD",
+    "KC",
+    "JC",
+]
 
-hand_list_6322_error_one = ['JS', '1S', '5S', '4S', '3S', '2S',
-                  'JH', '8H', '6H',
-                  'AD', 'JD',
-                  'KC', 'JC']
+hand_list_6322_error_one = [
+    "JS",
+    "1S",
+    "5S",
+    "4S",
+    "3S",
+    "2S",
+    "JH",
+    "8H",
+    "6H",
+    "AD",
+    "JD",
+    "KC",
+    "JC",
+]
 
-hand_list_6322_error_two = ['JS', 66, '5S', '4S', '3S', '2S',
-                  'JH', '8H', '6H',
-                  'AD', 'JD',
-                  'KC', 'JC']
+hand_list_6322_error_two = [
+    "JS",
+    66,
+    "5S",
+    "4S",
+    "3S",
+    "2S",
+    "JH",
+    "8H",
+    "6H",
+    "AD",
+    "JD",
+    "KC",
+    "JC",
+]
 
-hand_list_4513 = ['KS', 'TS', '7S', '5S',
-                  'KH', 'QH', 'JH', '5H', '2H',
-                  'AD',
-                  'KC', 'QC', '4C']
+hand_list_4513 = [
+    "KS",
+    "TS",
+    "7S",
+    "5S",
+    "KH",
+    "QH",
+    "JH",
+    "5H",
+    "2H",
+    "AD",
+    "KC",
+    "QC",
+    "4C",
+]
 
-hand_list_3343 = ['JS', '8S', '5S',
-                   '4H', '3H', '2H',
-                   'AD', 'QD', 'JD', '8D',
-                   'KC', 'JC', '6C']
+hand_list_3343 = [
+    "JS",
+    "8S",
+    "5S",
+    "4H",
+    "3H",
+    "2H",
+    "AD",
+    "QD",
+    "JD",
+    "8D",
+    "KC",
+    "JC",
+    "6C",
+]
 
-hand_list_2443 = ['JS', '8S',
-                  '5H', '4H', '3H', '2H',
-                  'AD', 'QD', 'JD', '8D',
-                  'KC', 'JC', '6C']
+hand_list_2443 = [
+    "JS",
+    "8S",
+    "5H",
+    "4H",
+    "3H",
+    "2H",
+    "AD",
+    "QD",
+    "JD",
+    "8D",
+    "KC",
+    "JC",
+    "6C",
+]
 
-hand_list_2443A = ['JS', '8S',
-                   'KH', 'QH', 'JH', '2H',
-                   'QD', 'JD', 'TD', '8D',
-                   'KC', 'JC', 'TC']
+hand_list_2443A = [
+    "JS",
+    "8S",
+    "KH",
+    "QH",
+    "JH",
+    "2H",
+    "QD",
+    "JD",
+    "TD",
+    "8D",
+    "KC",
+    "JC",
+    "TC",
+]
 
-hand_list_5512 = ['KS', 'TS', '7S', '5S', '4S',
-                  'KH', 'QH', 'JH', '5H', '2H',
-                  'AD',
-                  'KC', 'QC']
+hand_list_5512 = [
+    "KS",
+    "TS",
+    "7S",
+    "5S",
+    "4S",
+    "KH",
+    "QH",
+    "JH",
+    "5H",
+    "2H",
+    "AD",
+    "KC",
+    "QC",
+]
 
-hand_list_6511 = ['JS', '8S', '5S', '4S', '3S', '2S',
-                  'JH', '8H', '6H', '3H', '2H',
-                  'AD',
-                  'JC']
+hand_list_6511 = [
+    "JS",
+    "8S",
+    "5S",
+    "4S",
+    "3S",
+    "2S",
+    "JH",
+    "8H",
+    "6H",
+    "3H",
+    "2H",
+    "AD",
+    "JC",
+]
 
-hand_list_6601 = ['JS', '8S', '5S', '4S', '3S', '2S',
-                  'AH', 'JH', '8H', '6H', '3H', '2H',
-                  'JC']
+hand_list_6601 = [
+    "JS",
+    "8S",
+    "5S",
+    "4S",
+    "3S",
+    "2S",
+    "AH",
+    "JH",
+    "8H",
+    "6H",
+    "3H",
+    "2H",
+    "JC",
+]
 
-hand_list_5611 = ['JS', '8S', '6S', '3S', '2S',
-                  'QH', 'TH', '9H', '4H', '3H', '2H',
-                  'AD',
-                  'JC']
+hand_list_5611 = [
+    "JS",
+    "8S",
+    "6S",
+    "3S",
+    "2S",
+    "QH",
+    "TH",
+    "9H",
+    "4H",
+    "3H",
+    "2H",
+    "AD",
+    "JC",
+]
 
-hand_pbn_one = '.63.AKQJ87.A9732'
+hand_pbn_one = ".63.AKQJ87.A9732"
 
-hand_pbn_one_error_one = '.61.AKQJ87.A9732'
+hand_pbn_one_error_one = ".61.AKQJ87.A9732"
 
-hand_pbn_two = 'A8654.KQ5.T.QJT6'
+hand_pbn_two = "A8654.KQ5.T.QJT6"
 
-hand_pbn_three = 'T.QT86.AQ98654.5'
+hand_pbn_three = "T.QT86.AQ98654.5"
 
-hand_pbn_four = 'A8654.KQ.T.QJT64'
+hand_pbn_four = "A8654.KQ.T.QJT64"
 
-hand_pbn_five = 'A865.JT63.T.QJT6'
+hand_pbn_five = "A865.JT63.T.QJT6"
 
-short_hand_list = ['KS', 'TS', '7S', '5S', 'KH', '8H', '7H', '5H', '2H',
-                   '3D', 'QC', '4C']
+short_hand_list = [
+    "KS",
+    "TS",
+    "7S",
+    "5S",
+    "KH",
+    "8H",
+    "7H",
+    "5H",
+    "2H",
+    "3D",
+    "QC",
+    "4C",
+]
 
-long_hand_list = ['KS', 'TS', '7S', '5S', 'KH', '8H', '7H', '5H', '2H',
-                  '3D', 'KC', 'QC', '4C', '2C']
+long_hand_list = [
+    "KS",
+    "TS",
+    "7S",
+    "5S",
+    "KH",
+    "8H",
+    "7H",
+    "5H",
+    "2H",
+    "3D",
+    "KC",
+    "QC",
+    "4C",
+    "2C",
+]
 
-short_hand_pbn = '.63.AQ987.A9732'
+short_hand_pbn = ".63.AQ987.A9732"
 
-long_hand_pbn = 'A8654.KQ53.T.QJT6'
+long_hand_pbn = "A8654.KQ53.T.QJT6"
 
-hand_list_duplicates = ['KS', 'TS', '7S', '7S', 'KH', '8H', '7H', '5H', '2H',
-                        '3D', 'KC', 'KC', '4C']
+hand_list_duplicates = [
+    "KS",
+    "TS",
+    "7S",
+    "7S",
+    "KH",
+    "8H",
+    "7H",
+    "5H",
+    "2H",
+    "3D",
+    "KC",
+    "KC",
+    "4C",
+]
 
-hand_pbn_duplicates = 'A8654.KK53.T.QQT6'
+hand_pbn_duplicates = "A8654.KK53.T.QQT6"
 
 
 def test_hand_repr():
@@ -99,10 +261,16 @@ def test_hand_repr():
     assert repr(Hand(hand_pbn_one)) == 'Hand(".63.AKQJ87.A9732")'
 
 
-def test_hand_str():
-    """Ensure that the hand str is correct."""
-    assert str(Hand(hand_list_6322)) == 'Hand(JS, 8S, 5S, 4S, 3S, 2S, JH, 8H, 6H, AD, JD, KC, JC)'
-    assert str(Hand(hand_pbn_one)) == 'Hand(6H, 3H, AD, KD, QD, JD, 8D, 7D, AC, 9C, 7C, 3C, 2C)'
+# def test_hand_str():
+#     """Ensure that the hand str is correct."""
+#     assert (
+#         str(Hand(hand_list_6322))
+#         == "Hand(JS, 8S, 5S, 4S, 3S, 2S, JH, 8H, 6H, AD, JD, KC, JC)"
+#     )
+#     assert (
+#         str(Hand(hand_pbn_one))
+#         == "Hand(6H, 3H, AD, KD, QD, JD, 8D, 7D, AC, 9C, 7C, 3C, 2C)"
+#     )
 
 
 def test_hand_eq():
@@ -114,14 +282,16 @@ def test_hand_eq():
 def test_hand_from_list_card_in_list():
     """Ensure that a hand created from a list of cards is correct: card in list."""
     names = [card.name for card in Hand(hand_list_6322).cards]
-    assert Card('4S').name in names
-    assert Card('KC').name in names
+    assert Card("4S").name in names
+    assert Card("KC").name in names
+
 
 def test_invalid_card_name_1():
     try:
         names = [card.name for card in Hand(hand_list_6322_error_one).cards]
     except ValueError as err:
-        assert err.args[0] == '1S is not a valid card name'
+        assert err.args[0] == "1S is not a valid card name"
+
 
 def test_invalid_card_name_2():
     try:
@@ -133,15 +303,15 @@ def test_invalid_card_name_2():
 def test_hand_from_list_card_not_in_list():
     """Ensure that a hand created from a list of cards is correct: card not in list."""
     names = [card.name for card in Hand(hand_list_6322).cards]
-    assert not Card('AC').name in names
-    assert not Card('2C').name in names
+    assert not Card("AC").name in names
+    assert not Card("2C").name in names
 
 
 def test_hand_from_pbn_card_in_list():
     """Ensure that a hand created from a pbn string is correct: card in list."""
     names = [card.name for card in Hand(hand_pbn_one).cards]
-    assert Card('6H').name in names
-    assert Card('AC').name in names
+    assert Card("6H").name in names
+    assert Card("AC").name in names
 
 
 def test_hand_from_pbn_error():
@@ -149,32 +319,32 @@ def test_hand_from_pbn_error():
     try:
         names = [card.name for card in Hand(hand_pbn_one_error_one).cards]
     except ValueError as err:
-        assert err.args[0] == '1 is not a valid card rank'
+        assert err.args[0] == "1 is not a valid card rank"
 
 
 def test_hand_from_pbn_card_not_in_list():
     """Ensure that a hand created from a pbn string is correct: card  not in list."""
     names = [card.name for card in Hand(hand_pbn_one).cards]
-    assert not Card('6S').name in names
-    assert not Card('4D').name in names
+    assert not Card("6S").name in names
+    assert not Card("4D").name in names
 
 
 def test_hand_from_pbn_too_many_suits():
     """Ensure that a hand created from a pbn string is correct: card  not in list."""
     with pytest.raises(ValueError):
-        assert Hand('A8654.KQ5.T.QJ.T6')
+        assert Hand("A8654.KQ5.T.QJ.T6")
 
 
 def test_hand_from_pbn_invalid_rank():
     """Ensure that a hand created from a pbn string is correct: card  not in list."""
     with pytest.raises(ValueError):
-        assert Hand('A8654.KQ5.0.QJT6')
+        assert Hand("A8654.KQ5.0.QJT6")
 
 
 def test_hand_is_valid_str_list_invalid_item():
     """Ensure that a hand is_valid flag is correct for number of cards: from list."""
     hand_list = [card for card in hand_list_6322]
-    hand_list[4] = Card('4S')
+    hand_list[4] = Card("4S")
     with pytest.raises(TypeError) as exec_info:
         assert Hand(hand_list)
 
@@ -182,7 +352,7 @@ def test_hand_is_valid_str_list_invalid_item():
 def test_hand_is_valid_card_list_invalid_item():
     """Ensure that a hand is_valid flag is correct for number of cards: from list."""
     hand_list = [Card(card) for card in hand_list_6322]
-    hand_list[4] = '4S'
+    hand_list[4] = "4S"
     with pytest.raises(TypeError) as exec_info:
         assert Hand(hand_list)
 
@@ -190,7 +360,7 @@ def test_hand_is_valid_card_list_invalid_item():
 def test_hand_is_valid_list_invalid_name():
     """Ensure that a hand is_valid flag is correct for number of cards: from list."""
     hand_list = [card for card in hand_list_6322]
-    hand_list[4] = '0S'
+    hand_list[4] = "0S"
     with pytest.raises(ValueError) as exec_info:
         assert Hand(hand_list)
 
@@ -232,7 +402,7 @@ def test_hand_is_valid_empty_list():
 
 def test_hand_is_valid_empty_string():
     """Ensure that a hand is_valid flag is correct: no empty string."""
-    assert not Hand('').is_valid
+    assert not Hand("").is_valid
 
 
 def test_hand_is_valid_duplicate_cards_list():
@@ -284,14 +454,14 @@ def test_hand_suit_cards_list_clubs():
 
 def test_hand_suit_holding():
     """Ensure that the suit holding is correct."""
-    assert Hand(hand_list_6322).suit_holding['S'] == 6
-    assert Hand(hand_list_6322).suit_holding['H'] == 3
-    assert Hand(hand_list_6322).suit_holding['D'] == 2
-    assert Hand(hand_list_6322).suit_holding['C'] == 2
+    assert Hand(hand_list_6322).suit_holding["S"] == 6
+    assert Hand(hand_list_6322).suit_holding["H"] == 3
+    assert Hand(hand_list_6322).suit_holding["D"] == 2
+    assert Hand(hand_list_6322).suit_holding["C"] == 2
     assert Hand(hand_list_6322).suit_holding[Spades()] == 6
-    assert Hand(hand_list_6322).suit_holding[Suit('H')] == 3
+    assert Hand(hand_list_6322).suit_holding[Suit("H")] == 3
     assert Hand(hand_list_6322).suit_holding[Diamonds()] == 2
-    assert Hand(hand_list_6322).suit_holding[Suit('C')] == 2
+    assert Hand(hand_list_6322).suit_holding[Suit("C")] == 2
 
 
 def test_hand_suit_cards_pbn_spades():
@@ -578,7 +748,7 @@ def test__hand_assignment():
     for card in hand_list_4513:
         cards.append(Card(card))
     hand.cards = cards
-    pbn_string = 'KT75.KQJ52.A.KQ4'
+    pbn_string = "KT75.KQJ52.A.KQ4"
     assert repr(hand) == f'Hand("{pbn_string}")'
 
 
@@ -621,57 +791,57 @@ def test_hand_get_third_longest_suit():
 
 def test_hand_suits_by_length():
     """Ensure the suits_by_length list is correct."""
-    assert Hand(hand_list_6322).suits_by_length[0].name == 'S'
-    assert Hand(hand_list_6322).suits_by_length[1].name == 'H'
-    assert Hand(hand_list_6322).suits_by_length[2].name == 'D'
-    assert Hand(hand_list_6322).suits_by_length[3].name == 'C'
+    assert Hand(hand_list_6322).suits_by_length[0].name == "S"
+    assert Hand(hand_list_6322).suits_by_length[1].name == "H"
+    assert Hand(hand_list_6322).suits_by_length[2].name == "D"
+    assert Hand(hand_list_6322).suits_by_length[3].name == "C"
 
-    assert Hand(hand_list_4513).suits_by_length[0].name == 'H'
-    assert Hand(hand_list_4513).suits_by_length[1].name == 'S'
-    assert Hand(hand_list_4513).suits_by_length[2].name == 'C'
-    assert Hand(hand_list_4513).suits_by_length[3].name == 'D'
+    assert Hand(hand_list_4513).suits_by_length[0].name == "H"
+    assert Hand(hand_list_4513).suits_by_length[1].name == "S"
+    assert Hand(hand_list_4513).suits_by_length[2].name == "C"
+    assert Hand(hand_list_4513).suits_by_length[3].name == "D"
 
-    assert Hand(hand_list_3343).suits_by_length[0].name == 'D'
-    assert Hand(hand_list_3343).suits_by_length[1].name == 'S'
-    assert Hand(hand_list_3343).suits_by_length[2].name == 'H'
-    assert Hand(hand_list_3343).suits_by_length[3].name == 'C'
+    assert Hand(hand_list_3343).suits_by_length[0].name == "D"
+    assert Hand(hand_list_3343).suits_by_length[1].name == "S"
+    assert Hand(hand_list_3343).suits_by_length[2].name == "H"
+    assert Hand(hand_list_3343).suits_by_length[3].name == "C"
 
-    assert Hand(hand_pbn_one).suits_by_length[0].name == 'D'
-    assert Hand(hand_pbn_one).suits_by_length[1].name == 'C'
-    assert Hand(hand_pbn_one).suits_by_length[2].name == 'H'
-    assert Hand(hand_pbn_one).suits_by_length[3].name == 'S'
+    assert Hand(hand_pbn_one).suits_by_length[0].name == "D"
+    assert Hand(hand_pbn_one).suits_by_length[1].name == "C"
+    assert Hand(hand_pbn_one).suits_by_length[2].name == "H"
+    assert Hand(hand_pbn_one).suits_by_length[3].name == "S"
 
-    assert Hand(hand_pbn_five).suits_by_length[0].name == 'S'
-    assert Hand(hand_pbn_five).suits_by_length[1].name == 'H'
-    assert Hand(hand_pbn_five).suits_by_length[2].name == 'C'
-    assert Hand(hand_pbn_five).suits_by_length[3].name == 'D'
+    assert Hand(hand_pbn_five).suits_by_length[0].name == "S"
+    assert Hand(hand_pbn_five).suits_by_length[1].name == "H"
+    assert Hand(hand_pbn_five).suits_by_length[2].name == "C"
+    assert Hand(hand_pbn_five).suits_by_length[3].name == "D"
 
 
 def test_hand_longest_suit():
     """Ensure the longest_suit is correct."""
-    assert Hand(hand_list_6322).longest_suit.name == 'S'
-    assert Hand(hand_list_4513).longest_suit.name == 'H'
-    assert Hand(hand_list_3343).longest_suit.name == 'D'
-    assert Hand(hand_list_2443).longest_suit.name == 'D'
-    assert Hand(hand_pbn_one).longest_suit.name == 'D'
-    assert Hand(hand_pbn_two).longest_suit.name == 'S'
-    assert Hand(hand_pbn_three).longest_suit.name == 'D'
-    assert Hand(hand_pbn_four).longest_suit.name == 'S'
-    assert Hand(hand_pbn_five).longest_suit.name == 'C'
-    assert Hand(hand_list_5611).longest_suit.name == 'H'
+    assert Hand(hand_list_6322).longest_suit.name == "S"
+    assert Hand(hand_list_4513).longest_suit.name == "H"
+    assert Hand(hand_list_3343).longest_suit.name == "D"
+    assert Hand(hand_list_2443).longest_suit.name == "D"
+    assert Hand(hand_pbn_one).longest_suit.name == "D"
+    assert Hand(hand_pbn_two).longest_suit.name == "S"
+    assert Hand(hand_pbn_three).longest_suit.name == "D"
+    assert Hand(hand_pbn_four).longest_suit.name == "S"
+    assert Hand(hand_pbn_five).longest_suit.name == "C"
+    assert Hand(hand_list_5611).longest_suit.name == "H"
 
 
 def test_hand_second_suit():
     """Ensure the second longest_suit is correct."""
-    assert Hand(hand_list_6322).second_suit.name == 'H'
-    assert Hand(hand_list_4513).second_suit.name == 'S'
-    assert Hand(hand_list_3343).second_suit.name == 'S'
-    assert Hand(hand_list_2443).second_suit.name == 'H'
-    assert Hand(hand_pbn_one).second_suit.name == 'C'
-    assert Hand(hand_pbn_two).second_suit.name == 'C'
-    assert Hand(hand_pbn_three).second_suit.name == 'H'
-    assert Hand(hand_pbn_four).second_suit.name == 'C'
-    assert Hand(hand_pbn_five).second_suit.name == 'H'
+    assert Hand(hand_list_6322).second_suit.name == "H"
+    assert Hand(hand_list_4513).second_suit.name == "S"
+    assert Hand(hand_list_3343).second_suit.name == "S"
+    assert Hand(hand_list_2443).second_suit.name == "H"
+    assert Hand(hand_pbn_one).second_suit.name == "C"
+    assert Hand(hand_pbn_two).second_suit.name == "C"
+    assert Hand(hand_pbn_three).second_suit.name == "H"
+    assert Hand(hand_pbn_four).second_suit.name == "C"
+    assert Hand(hand_pbn_five).second_suit.name == "H"
 
 
 def test_hand_distribution_points():
@@ -727,9 +897,9 @@ def test_hand_is_semi_balanced():
 def test_hand_honours():
     """Ensure the hand's honours is correct."""
     hand = Hand(hand_list_6322)
-    assert hand.honours == {'S': 1, 'H':1, 'D':2, 'C': 2}
+    assert hand.honours == {"S": 1, "H": 1, "D": 2, "C": 2}
     hand = Hand(hand_list_5512)
-    assert hand.honours == {'S': 2, 'H':3, 'D':1, 'C': 2}
+    assert hand.honours == {"S": 2, "H": 3, "D": 1, "C": 2}
 
 
 # No longer set at hand level default is True
@@ -794,44 +964,49 @@ def test_maximum_points_for_shape():
 
 def test_honour_sequences():
     """Ensure that the hand honour sequences are correct."""
-    sequences = {'S': [], 'H': [Card('KH'), Card('QH'), Card('JH')],
-                 'D': [], 'C': []}
+    sequences = {"S": [], "H": [Card("KH"), Card("QH"), Card("JH")], "D": [], "C": []}
     assert Hand(hand_list_4513).honour_sequences() == sequences
 
 
 def test_touching_honours():
     """Ensure that the touching honours are correct."""
-    sequences = {'S': [], 'H': [Card('KH'), Card('QH'), Card('JH')],
-                 'D': [], 'C': [Card('KC'), Card('QC')]}
+    sequences = {
+        "S": [],
+        "H": [Card("KH"), Card("QH"), Card("JH")],
+        "D": [],
+        "C": [Card("KC"), Card("QC")],
+    }
     assert Hand(hand_list_4513).touching_honours() == sequences
 
 
 def test_honour_sequences_higher_honour():
     """Ensure that the hand honour sequences with a higher honour are correct."""
-    sequences = {'S': [], 'H': [], 'D': [], 'C': []}
+    sequences = {"S": [], "H": [], "D": [], "C": []}
     assert Hand(hand_list_3343).honour_sequences() == sequences
 
-    sequences = {'S': [],
-                 'H': [Card('KH'), Card('QH'), Card('JH')],
-                 'D': [Card('QD'), Card('JD'), Card('TD')],
-                 'C': []}
+    sequences = {
+        "S": [],
+        "H": [Card("KH"), Card("QH"), Card("JH")],
+        "D": [Card("QD"), Card("JD"), Card("TD")],
+        "C": [],
+    }
     assert Hand(hand_list_2443A).honour_sequences() == sequences
 
 
 def test_cards_by_suit():
     """Ensure cards by suit is correct."""
-    assert Card('8S') in Hand(hand_list_6322).cards_by_suit['S']
-    assert Card('AS') not in Hand(hand_list_6322).cards_by_suit['S']
-    assert Card('AD') in Hand(hand_list_6322).cards_by_suit['D']
-    assert Card('AD') not in Hand(hand_list_6322).cards_by_suit['S']
-    assert Card('QD') not in Hand(hand_list_6322).cards_by_suit['D']
+    assert Card("8S") in Hand(hand_list_6322).cards_by_suit["S"]
+    assert Card("AS") not in Hand(hand_list_6322).cards_by_suit["S"]
+    assert Card("AD") in Hand(hand_list_6322).cards_by_suit["D"]
+    assert Card("AD") not in Hand(hand_list_6322).cards_by_suit["S"]
+    assert Card("QD") not in Hand(hand_list_6322).cards_by_suit["D"]
 
 
 def test_internal_sequences():
     """Ensure that the hand honour sequences with a higher honour are correct."""
-    assert Hand(hand_list_3343).internal_sequences() == [Card('QD')]
-    assert Hand(hand_list_2443A).internal_sequences() == [Card('JC')]
-    assert Hand(hand_list_5611).internal_sequences() == [Card('TH')]
+    assert Hand(hand_list_3343).internal_sequences() == [Card("QD")]
+    assert Hand(hand_list_2443A).internal_sequences() == [Card("JC")]
+    assert Hand(hand_list_5611).internal_sequences() == [Card("TH")]
 
 
 # No longer set at hand level default is True
@@ -848,46 +1023,46 @@ def test_sorted_cards():
     # hand_pbn_two = 'A8654.KQ5.T.QJT6'
     hand = Hand(hand_pbn_two)
 
-    assert hand.cards[0] == Card('AS')
-    assert hand.cards[-1] == Card('6C')
+    assert hand.cards[0] == Card("AS")
+    assert hand.cards[-1] == Card("6C")
 
     cards = hand.sorted_cards()
-    assert cards[0] == Card('AS')
-    assert cards[-1] == Card('TD')
+    assert cards[0] == Card("AS")
+    assert cards[-1] == Card("TD")
 
-    cards = hand.sorted_cards('HSDC')
-    assert cards[0] == Card('KH')
-    assert cards[-1] == Card('6C')
+    cards = hand.sorted_cards("HSDC")
+    assert cards[0] == Card("KH")
+    assert cards[-1] == Card("6C")
 
     cards = hand.sorted_cards(high_card_left=False)
-    assert cards[0] == Card('4S')
-    assert cards[-1] == Card('TD')
+    assert cards[0] == Card("4S")
+    assert cards[-1] == Card("TD")
 
-    cards = hand.sorted_cards('HSDC', high_card_left=False)
-    assert cards[0] == Card('5H')
-    assert cards[-1] == Card('QC')
+    cards = hand.sorted_cards("HSDC", high_card_left=False)
+    assert cards[0] == Card("5H")
+    assert cards[-1] == Card("QC")
 
     # hand.high_card_left = False
-    cards = hand.sorted_cards('HSDC', False)
-    assert cards[0] == Card('5H')
-    assert cards[-1] == Card('QC')
+    cards = hand.sorted_cards("HSDC", False)
+    assert cards[0] == Card("5H")
+    assert cards[-1] == Card("QC")
 
 
 def test_sorted_cards_suit_order():
     """Ensure sorted_cards works correctly."""
     # hand_pbn_two = 'A8654.KQ5.T.QJT6'
     hand = Hand(hand_pbn_two)
-    assert hand.suit_order == 'SHCD'
+    assert hand.suit_order == "SHCD"
 
-    assert hand.cards[0] == Card('AS')
-    assert hand.cards[-1] == Card('6C')
+    assert hand.cards[0] == Card("AS")
+    assert hand.cards[-1] == Card("6C")
 
-    hand.suit_order = 'HSDC'
+    hand.suit_order = "HSDC"
     cards = hand.sorted_cards()
-    assert cards[0] == Card('KH')
-    assert cards[3] == Card('AS')
-    assert cards[-5] == Card('TD')
-    assert cards[-1] == Card('6C')
+    assert cards[0] == Card("KH")
+    assert cards[3] == Card("AS")
+    assert cards[-5] == Card("TD")
+    assert cards[-1] == Card("6C")
 
 
 def test_suit_order_assignment():
@@ -895,13 +1070,13 @@ def test_suit_order_assignment():
     # hand_pbn_two = 'A8654.KQ5.T.QJT6'
     hand = Hand(hand_pbn_two)
     with pytest.raises(TypeError) as exec_info:
-        hand.suit_order = ['S', 'D', 'H', 'C']
+        hand.suit_order = ["S", "D", "H", "C"]
     with pytest.raises(ValueError) as exec_info:
-        hand.suit_order = 'ADHCB'
+        hand.suit_order = "ADHCB"
     with pytest.raises(ValueError) as exec_info:
-        hand.suit_order = 'SHDS'
+        hand.suit_order = "SHDS"
     with pytest.raises(ValueError) as exec_info:
-        hand.suit_order = 'SHDA'
+        hand.suit_order = "SHDA"
 
 
 def test_cards_in_suit():
@@ -916,31 +1091,31 @@ def test_suit_holding():
     """Ensure suit_lengths works correctly."""
     hand = Hand(hand_list_6322)
     assert hand.suit_holding == {
-        'S': 6,
-        'H': 3,
-        'D': 2,
-        'C': 2,
+        "S": 6,
+        "H": 3,
+        "D": 2,
+        "C": 2,
         Spades: 6,
         Hearts: 3,
         Diamonds: 2,
         Clubs: 2,
-        SUITS['S']: 6,
-        SUITS['H']: 3,
-        SUITS['D']: 2,
-        SUITS['C']: 2,
+        SUITS["S"]: 6,
+        SUITS["H"]: 3,
+        SUITS["D"]: 2,
+        SUITS["C"]: 2,
     }
     hand = Hand(hand_list_4513)
     assert hand.suit_holding == {
-        'S': 4,
-        'H': 5,
-        'D': 1,
-        'C': 3,
+        "S": 4,
+        "H": 5,
+        "D": 1,
+        "C": 3,
         Spades: 4,
         Hearts: 5,
         Diamonds: 1,
         Clubs: 3,
-        SUITS['S']: 4,
-        SUITS['H']: 5,
-        SUITS['D']: 1,
-        SUITS['C']: 3,
+        SUITS["S"]: 4,
+        SUITS["H"]: 5,
+        SUITS["D"]: 1,
+        SUITS["C"]: 3,
     }

@@ -1,8 +1,8 @@
 """Suit classes for bridgeobjects."""
 
-from .suit_base import SuitBase
+from bridgeobjects.suit_base import SuitBase
 
-__all__ = ['Suit', 'Clubs', 'Diamonds',  'Hearts', 'Spades']
+__all__ = ["Clubs", "Diamonds", "Hearts", "Spades", "Suit"]
 
 
 class Suit(SuitBase):
@@ -42,39 +42,43 @@ class Suit(SuitBase):
 
 class Spades(Suit):
     """
-        The spades suit object for the bridgeobjects module.
+    The spades suit object for the bridgeobjects module.
 
-        A subclass of Suit.
+    A subclass of Suit.
     """
+
     def __init__(self, *args, **kwargs):
-        super().__init__('S', *args, **kwargs)
+        super().__init__("S", *args, **kwargs)
 
 
 class Hearts(Suit):
     """
-        The hearts suit object for the bridgeobjects module.
+    The hearts suit object for the bridgeobjects module.
 
-        A subclass of Suit.
+    A subclass of Suit.
     """
+
     def __init__(self, *args, **kwargs):
-        super().__init__('H', *args, **kwargs)
+        super().__init__("H", *args, **kwargs)
 
 
 class Diamonds(Suit):
     """
-        The diamonds suit object for the bridgeobjects module.
+    The diamonds suit object for the bridgeobjects module.
 
-        A subclass of Suit.
+    A subclass of Suit.
     """
+
     def __init__(self, *args, **kwargs):
-        super().__init__('D', *args, **kwargs)
+        super().__init__("D", *args, **kwargs)
 
 
 class Clubs(Suit):
     """
-        The clubs suit object for the bridgeobjects module.
+    The clubs suit object for the bridgeobjects module.
 
-        A subclass of Suit.
+    A subclass of Suit.
     """
+
     def __init__(self, *args, **kwargs):
-        super().__init__('C', *args, **kwargs)
+        super().__init__("C", *args, **kwargs)

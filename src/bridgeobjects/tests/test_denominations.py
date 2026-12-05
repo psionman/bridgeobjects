@@ -1,5 +1,13 @@
 """A set of tests for the bridgeobjects Denomination class."""
-from ..denomination import Denomination, Spades, Hearts, Diamonds, Clubs, NoTrumps
+
+from bridgeobjects.denomination import (
+    Clubs,
+    Denomination,
+    Diamonds,
+    Hearts,
+    NoTrumps,
+    Spades,
+)
 
 spades = Spades()
 hearts = Hearts()
@@ -10,12 +18,12 @@ no_trumps = NoTrumps()
 
 def test_denomination_name():
     """Ensure that the denomination name is correct."""
-    assert spades.name == 'S'
-    assert hearts.name == 'H'
-    assert diamonds.name == 'D'
-    assert clubs.name == 'C'
-    assert no_trumps.name == 'NT'
-    assert Denomination('').name == ''
+    assert spades.name == "S"
+    assert hearts.name == "H"
+    assert diamonds.name == "D"
+    assert clubs.name == "C"
+    assert no_trumps.name == "NT"
+    assert Denomination("").name == ""
 
 
 def test_is_suit():
@@ -65,11 +73,11 @@ def test_denomination_str():
 
 def test_denomination_full_name():
     """Ensure that the denomination full name is correct."""
-    assert spades.full_name == 'spades'
-    assert hearts.full_name == 'hearts'
-    assert diamonds.full_name == 'diamonds'
-    assert clubs.full_name == 'clubs'
-    assert no_trumps.full_name == 'no trumps'
+    assert spades.full_name == "spades"
+    assert hearts.full_name == "hearts"
+    assert diamonds.full_name == "diamonds"
+    assert clubs.full_name == "clubs"
+    assert no_trumps.full_name == "no trumps"
 
 
 def test_denomination_rank():

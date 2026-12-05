@@ -19,6 +19,7 @@ file_operations: a module to load or save events in a PBN,
     RBN or LIN format.
 """
 
+from bridgeobjects._version import __version__
 from bridgeobjects.auction import *
 from bridgeobjects.board import *
 from bridgeobjects.call import *
@@ -32,7 +33,5 @@ from bridgeobjects.hand import *
 from bridgeobjects.images import *
 from bridgeobjects.suit import *
 from bridgeobjects.trick import *
-
-from ._version import __version__
 
 VERSION = __version__

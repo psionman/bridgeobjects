@@ -1,8 +1,10 @@
 """A set of tests for the bridgeobjects Event class."""
-from datetime import datetime, date, time
+
+from datetime import date, datetime, time
+
 import pytest
 
-from ..event import Event
+from bridgeobjects.event import Event
 
 
 def test_event_instantiate_no_parameters():
@@ -54,13 +56,13 @@ def test_event_set_date():
 
 
 def test_event_repr():
-    """"Ensure the repr string is correct."""
+    """ "Ensure the repr string is correct."""
     event = Event("abc")
     assert repr(event) == "Event('abc')"
 
 
 def test_event_str():
-    """"Ensure the str string is correct."""
+    """ "Ensure the str string is correct."""
     event = Event("abc")
     event.date = datetime(2012, 8, 19)
     # assert str(event) == "Event. Description: abc, date: 19 Aug 2012."

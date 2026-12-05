@@ -1,7 +1,7 @@
 """The Hand class represents a dealt hand of thirteen cards."""
 
-from .card import Card
-from .constants import (
+from bridgeobjects.card import Card
+from bridgeobjects.constants import (
     BALANCED_SHAPES,
     CARD_NAMES,
     DISPLAY_SUIT_ORDER,
@@ -12,8 +12,8 @@ from .constants import (
     SUIT_NAMES,
     SUITS,
 )
-from .denomination import Denomination
-from .suit import Clubs, Diamonds, Hearts, Spades, Suit
+from bridgeobjects.denomination import Denomination
+from bridgeobjects.suit import Clubs, Diamonds, Hearts, Spades, Suit
 
 __all__ = ["Hand"]
 

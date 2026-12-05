@@ -7,8 +7,8 @@ from collections import defaultdict
 
 __all__ = ["Auction"]
 
-from .call import Call
-from .constants import CALLS, SEATS
+from bridgeobjects.call import Call
+from bridgeobjects.constants import CALLS, SEATS
 
 
 class Auction:

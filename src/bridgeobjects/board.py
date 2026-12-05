@@ -3,10 +3,10 @@
 import re
 from datetime import datetime
 
-from ._create_pbn_string import create_pbn_board
-from .auction import Auction
-from .card import Card
-from .constants import (
+from bridgeobjects._create_pbn_string import create_pbn_board
+from bridgeobjects.auction import Auction
+from bridgeobjects.card import Card
+from bridgeobjects.constants import (
     CARD_NAMES,
     DENOMINATION_NAMES,
     RANKS,
@@ -15,9 +15,9 @@ from .constants import (
     SUITS,
     VULNERABLE,
 )
-from .contract import Contract
-from .hand import Hand
-from .trick import Trick
+from bridgeobjects.contract import Contract
+from bridgeobjects.hand import Hand
+from bridgeobjects.trick import Trick
 
 __all__ = ["Board"]
 

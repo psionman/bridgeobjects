@@ -1,16 +1,16 @@
 """The Event class for the bridgeobjects package."""
+
 import hashlib
-
-from datetime import datetime, date, time
-
+from datetime import date, datetime, time
 from typing import TYPE_CHECKING
+
 if TYPE_CHECKING:
-    from .board import Board
+    from bridgeobjects.board import Board
 
-__all__ = ['Event']
+__all__ = ["Event"]
 
 
-class Event(object):
+class Event:
     """
     The event object for the bridgeobjects module.
 
@@ -22,10 +22,10 @@ class Event(object):
     name: (str) the event's name
     date_time: (datetime.datetime) event's date and time
     """
-    def __init__(
-            self, name: str = "", event_date: datetime | None = None):
+
+    def __init__(self, name: str = "", event_date: datetime | None = None):
         if event_date and not isinstance(event_date, datetime):
-            raise TypeError(f'{event_date} is not a datetime')
+            raise TypeError(f"{event_date} is not a datetime")
 
         self._name = name
 
@@ -39,14 +39,14 @@ class Event(object):
         self._session = ""
         self._scoring_method = ""
 
-        self.boards: list["Board"] = []
-        self.session = ''
+        self.boards: list[Board] = []
+        self.session = ""
 
     def __repr__(self):
         return f"Event('{self._name}')"
 
     def __str__(self) -> str:
-        event_date = self._date.strftime('%d %b %Y')
+        event_date = self._date.strftime("%d %b %Y")
         # return f'Event. Description: {self._name}, date: {event_date}.'
         return self._name
 
@@ -93,7 +93,7 @@ class Event(object):
     @date.setter
     def date(self, value: datetime.date):
         """Set the date property to an allowed value."""
-        assert isinstance(value, date), 'value is not a date'
+        assert isinstance(value, date), "value is not a date"
         self._date = value
 
     @property

@@ -2,9 +2,9 @@
 
 import json
 
-from .card import Card
-from .constants import CARD_NAMES, SEATS
-from .suit import Suit
+from bridgeobjects.card import Card
+from bridgeobjects.constants import CARD_NAMES, SEATS
+from bridgeobjects.suit import Suit
 
 __all__ = ["Trick"]
 

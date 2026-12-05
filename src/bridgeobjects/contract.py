@@ -2,9 +2,9 @@
 
 import json
 
-from .auction import Auction
-from .call import Call
-from .constants import (
+from bridgeobjects.auction import Auction
+from bridgeobjects.call import Call
+from bridgeobjects.constants import (
     CONTRACT_POINTS,
     CONTRACT_POINTS_DOUBLED,
     CONTRACT_POINTS_REDOUBLED,
@@ -27,8 +27,8 @@ from .constants import (
     UNDER_TRICK_POINTS_DOUBLED,
     UNDER_TRICK_POINTS_REDOUBLED,
 )
-from .denomination import Denomination
-from .suit import Suit
+from bridgeobjects.denomination import Denomination
+from bridgeobjects.suit import Suit
 
 __all__ = ["Contract"]
 
@@ -73,6 +73,7 @@ class Contract:
             self._denomination = self._get_denomination(self._name)
             if self._denomination:
                 self._is_nt = self._denomination.is_nt
+
             self._trump_suit = None if self._is_nt else self._denomination.name
         else:
             self._trump_suit = None
@@ -97,7 +98,11 @@ class Contract:
 
     def __str__(self) -> str:
         """Return the str string for the object."""
-        return f"Contract. {self._call.name} by {self._declarer}"
+        if self.name and self.declarer:
+            return f"Contract. {self._call.name} by {self._declarer}"
+        if self.name:
+            return f"Contract. {self._call.name}"
+        return "Contract. (empty)"
 
     def _is_game_level(self) -> bool:
         """Return True if the  contract is at or above game level."""
@@ -112,14 +117,28 @@ class Contract:
                 return True
         return False
 
-    @staticmethod
-    def _get_name_and_modifier(name: str) -> tuple[str, str]:
+    def _get_name_and_modifier(self, name: str) -> tuple[str, str]:
         """Return the name and modifier from the name parameter."""
-        if name and name != "None":
-            if len(name) >= 3 and name[-1] in "DR":
-                return (name[:-1], name[-1])
-            return (name, "")
-        return ("", "")
+        if not name or name == "None":
+            return ("", "")
+
+        if len(name) == 2 or name[-1] not in "D R X":
+            return name, ""
+
+        return self._get_modifier(name)
+
+    def _get_modifier(self, name: str) -> str:
+        modifier = ""
+        if name[-2:] == "XX":
+            modifier = "R"
+            name = name[:-2]
+        elif name[-1] == "X":
+            modifier = "D"
+            name = name[:-1]
+        else:
+            modifier = name[-1]
+            name = name[:-1]
+        return name, modifier
 
     @property
     def doubled(self) -> bool:

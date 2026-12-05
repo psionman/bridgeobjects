@@ -1,7 +1,8 @@
 """A set of tests for the bridgeobjects Suit class."""
+
 import pytest
 
-from ..suit import Suit, Spades, Hearts, Diamonds, Clubs  # NoTrumps
+from bridgeobjects.suit import Clubs, Diamonds, Hearts, Spades, Suit  # NoTrumps
 
 spades = Spades()
 hearts = Hearts()
@@ -13,15 +14,15 @@ clubs = Clubs()
 def test_init():
     """Test that the init validation is correct."""
     with pytest.raises(TypeError) as exec_info:
-        suit = Suit(['S'])
+        suit = Suit(["S"])
     with pytest.raises(ValueError) as exec_info:
-        suit = Suit('B')
+        suit = Suit("B")
 
 
 def test_hash():
     """Test that the hash function is correct."""
-    suit = Suit('D')
-    assert hash(suit) == hash(('D', 'D'))
+    suit = Suit("D")
+    assert hash(suit) == hash(("D", "D"))
 
 
 def test_repr():
@@ -31,12 +32,12 @@ def test_repr():
 
 def test_suit_name():
     """Ensure that the suit name is correct."""
-    assert spades.name == 'S'
-    assert hearts.name == 'H'
-    assert diamonds.name == 'D'
-    assert clubs.name == 'C'
+    assert spades.name == "S"
+    assert hearts.name == "H"
+    assert diamonds.name == "D"
+    assert clubs.name == "C"
     # assert no_trumps.name == 'NT'
-    assert Suit('').name == ''
+    assert Suit("").name == ""
 
 
 def test_suit_str():
@@ -59,10 +60,10 @@ def test_suit_repr():
 
 def test_suit_full_name():
     """Ensure that the suit full name is correct."""
-    assert spades.full_name == 'spades'
-    assert hearts.full_name == 'hearts'
-    assert diamonds.full_name == 'diamonds'
-    assert clubs.full_name == 'clubs'
+    assert spades.full_name == "spades"
+    assert hearts.full_name == "hearts"
+    assert diamonds.full_name == "diamonds"
+    assert clubs.full_name == "clubs"
     # assert no_trumps.full_name == 'no trumps'
 
 
@@ -97,7 +98,7 @@ def test_suit_equality():
     """Ensure that the suit equality is correct."""
     assert spades == Spades()
     assert not clubs == Spades()
-    assert not clubs == 'C'
+    assert not clubs == "C"
 
 
 def test_suit_inequality():
