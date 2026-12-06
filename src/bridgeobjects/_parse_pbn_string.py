@@ -111,6 +111,7 @@ def _create_board_from_pbn(data: dict) -> Board:
         elif key == "Play" and value:
             board.tricks = _get_play(
                 data.get("Play_data", []),
+                board.contract.trump_suit,
                 board.declarer,
             )
 
@@ -161,15 +162,15 @@ def _get_play(
     if not declarer:
         return []
     tricks = []
-    trick_leader = SEATS[(SEATS.index(declarer) + 3) % 4]
+    next_trick_leader = SEATS[(SEATS.index(declarer) + 3) % 4]
     for line in play_data:
         cards = line.split(" ")
         trick = Trick()
-        trick.leader = trick_leader
+        trick.leader = next_trick_leader
         for card in cards:
             trick.cards.append(Card(card))
         if len(trick.cards) == 4:
             trick.complete(trump_suit)
-            trick.leader = trick.winner
+            next_trick_leader = trick.winner
         tricks.append(trick)
     return tricks

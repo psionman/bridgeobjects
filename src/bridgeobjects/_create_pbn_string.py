@@ -8,16 +8,9 @@ if TYPE_CHECKING:
 
 from bridgeobjects._file_constants import (
     PBN_CALL_CONVERSION,
-    PBN_CONTENT_TEXT,
-    PBN_CREATOR_TEXT,
-    PBN_FORMAT_TEXT,
-    PBN_VERSION_TEXT,
 )
 from bridgeobjects.constants import PBN_FILE_HEADER, PBN_STRING_FIELDS, SEATS
 from bridgeobjects.event import Event
-
-if TYPE_CHECKING:
-    from bridgeobjects.board import Board
 
 
 def create_pbn_event_list(events: list[Event], path: Path | str = "") -> list[str]:
@@ -48,17 +41,6 @@ def _create_pbn_event(event: Event) -> str:
     for board in event.boards:
         output.extend(_build_pbn_output(board, event.name))
     return "\n".join(output)
-
-
-def PBN_FILE_HEADER() -> list[str]:
-    """Create a list containing the pbn file header."""
-    return [
-        PBN_VERSION_TEXT,
-        PBN_FORMAT_TEXT,
-        PBN_CONTENT_TEXT,
-        PBN_CREATOR_TEXT,
-        "",
-    ]
 
 
 def create_pbn_board(board: "Board") -> str:

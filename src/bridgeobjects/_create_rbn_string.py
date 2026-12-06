@@ -1,3 +1,5 @@
+from typing import TYPE_CHECKING
+
 from bridgeobjects._create_pbn_string import get_pbn_hands_str
 from bridgeobjects._file_constants import (
     PBN_VULNERABILITY_CONVERSION,
@@ -5,6 +7,9 @@ from bridgeobjects._file_constants import (
     RBN_VERSION_TEXT,
 )
 from bridgeobjects.event import Event
+
+if TYPE_CHECKING:
+    from bridgeobjects.board import Board
 
 
 def create_rbn_list(events: list[Event]) -> list[str]:
@@ -45,7 +50,7 @@ def _create_rbn_board(board: "Board") -> list[str]:
     # contract
     board_contract = _question_from_null(board.contract.name)
     board_declarer = _question_from_null(board.declarer)
-    contract = ":".join([board_contract, board_declarer])
+    contract = f"{board_contract}:{board_declarer}"
     if contract != "?:?":
         output.append(f"C {contract}")
 

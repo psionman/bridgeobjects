@@ -29,9 +29,6 @@ def load_pbn(path: str) -> list[Event]:
 def save_pbn(events: list[Event], path: str, append: bool = False) -> bool:
     """Save a list of events in pbn format."""
     output = create_pbn_event_list(events, path)
-    # for line in output:
-    #     print(type(line), line)
-    # output = "\n".join(output)
     return bool(_write_file(output, path, append)) if output else False
 
 

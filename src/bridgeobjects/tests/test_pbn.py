@@ -189,7 +189,6 @@ def test_pbn_board_contract_doubled(board, expected):
 )
 def test_pbn_board_contract_redoubled(board, expected):
     """Ensure that the board is constructed correctly: contract."""
-    print("board.contract", board.contract)
     assert board.contract.modifier == expected
 
 
@@ -203,17 +202,6 @@ def test_pbn_board_hands():
     assert Card("3D") in events_loaded[0].boards[3].hands["N"].cards
     assert Card("9H") in events_loaded[0].boards[3].hands["E"].cards
     assert Card("4S") in events_loaded[0].boards[3].hands["S"].cards
-
-    # TODO reinstate RPL tests
-    # print('test_pbn_board_hands', events_saved[0].boards)
-    # assert Card("7C") in events_saved[0].boards[0].hands[3].cards
-    # assert Card("7H") in events_saved[0].boards[0].hands[0].cards
-    # assert Card("5H") in events_saved[0].boards[0].hands[1].cards
-    # assert Card("9S") in events_saved[0].boards[0].hands[2].cards
-    # assert Card("7C") in events_saved[0].boards[0].hands['W'].cards
-    # assert Card("7H") in events_saved[0].boards[0].hands['N'].cards
-    # assert Card("5H") in events_saved[0].boards[0].hands['E'].cards
-    # assert Card("9S") in events_saved[0].boards[0].hands['S'].cards
 
 
 def test_pbn_board_dealer():
@@ -253,3 +241,13 @@ def test_pbn_board_dealer():
 # # def test_event_counts_BBO(events, expected):
 # #     """Ensure that the correct number of events are loaded and saved."""
 # #     assert len(events) == expected
+
+
+def test_tricks_created():
+    """Ensure that tricks are created correctly."""
+    board = events_loaded[0].boards[4]
+    assert len(board.tricks) == 3
+    assert board.tricks[0].cards == [Card("QD"), Card("KD"), Card("4D"), Card("2D")]
+    assert board.tricks[1].cards == [Card("AS"), Card("2S"), Card("9S"), Card("3S")]
+    assert board.tricks[0].winner == "W"
+    assert board.tricks[1].winner == "W"

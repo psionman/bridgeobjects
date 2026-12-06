@@ -13,7 +13,6 @@ DATA_PATH = Path(TEST_DIR, "test_data")
 LOAD_PATH = Path(DATA_PATH, "pbn_input_file_1.pbn")
 event = load_pbn(LOAD_PATH)[0]
 test_auction = event.boards[0].auction
-print("xxxxxxx", event.boards[0].auction.calls)
 
 """
 1D      1S   3H =1= 4S

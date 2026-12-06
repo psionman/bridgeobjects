@@ -25,21 +25,10 @@ save_path = Path(DATA_PATH, "rbn_output_file_1.rbn")
 save_rbn(test_events, save_path)
 
 # And reloaded to events_saved from save_path.
-print(f"{save_path=}")
 events_saved = load_rbn(save_path)
 
 event = events_loaded[0]
 board = event.boards[0]  # board 8
-
-# board = 3
-# hand = 1
-# print('test_events ', test_events[0].boards[board].hands[hand])
-# print('events_saved', events_saved[0].boards[board].hands[hand])
-# print(
-#   test_events[0].boards[board].hands[hand].__str__() ==
-# events_saved[0].boards[board].hands[hand].__str__())
-#
-# print('QS ', events_saved[0].boards[3].hands[0].cards)
 
 
 def test_rbn_event_counts():
