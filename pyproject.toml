@@ -1,6 +1,6 @@
 [project]
 name = "bridgeobjects"
-version = "0.1.37"
+version = "0.1.38"
 requires-python = ">=3.11"
 description = "Objects used in bridge games, for example, board, hand, bid or a contract."
 authors = [
@@ -21,6 +21,11 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
 ]
 
 [build-system]

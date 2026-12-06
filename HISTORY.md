@@ -1,5 +1,8 @@
 # Version  history for bridgeobjects
 
+## Version 0.1.38 - 6 December 2026
+1. Move tests to root directory
+
 ## Version 0.1.37 - 6 December 2026
 1. Remove extraneous print statements
 2. Fix bug in call to play in parse pbn
