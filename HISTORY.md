@@ -1,5 +1,8 @@
 # Version  history for bridgeobjects
 
+## Version 0.1.39 - 7 December 2026
+1. Fix trick winner calculation in pbn parsing
+
 ## Version 0.1.38 - 6 December 2026
 1. Move tests to root directory
 

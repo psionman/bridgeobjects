@@ -249,5 +249,5 @@ def test_tricks_created():
     assert len(board.tricks) == 3
     assert board.tricks[0].cards == [Card("QD"), Card("KD"), Card("4D"), Card("2D")]
     assert board.tricks[1].cards == [Card("AS"), Card("2S"), Card("9S"), Card("3S")]
-    assert board.tricks[0].winner == "W"
-    assert board.tricks[1].winner == "W"
+    assert board.tricks[0].winner == "E"
+    assert board.tricks[1].winner == "E"

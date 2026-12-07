@@ -36,7 +36,6 @@ def parse_pbn(pbn_strs: str) -> list[Event]:
     return a list of events."""
     event_store = {}
     events = []
-
     boards = _parse_pbn_list(pbn_strs)
     for board in boards:
         board = _create_board_from_pbn(board)
@@ -162,15 +161,22 @@ def _get_play(
     if not declarer:
         return []
     tricks = []
-    next_trick_leader = SEATS[(SEATS.index(declarer) + 3) % 4]
+    next_trick_leader = SEATS[(SEATS.index(declarer) + 1) % 4]
     for line in play_data:
-        cards = line.split(" ")
-        trick = Trick()
-        trick.leader = next_trick_leader
-        for card in cards:
-            trick.cards.append(Card(card))
+        trick = _get_trick(line, next_trick_leader, trump_suit)
         if len(trick.cards) == 4:
-            trick.complete(trump_suit)
             next_trick_leader = trick.winner
+
         tricks.append(trick)
     return tricks
+
+
+def _get_trick(line: str, next_trick_leader: str, trump_suit: str) -> Trick:
+    cards = line.split(" ")
+    trick = Trick()
+    trick.leader = next_trick_leader
+    for card in cards:
+        trick.cards.append(Card(card))
+    if len(trick.cards) == 4:
+        trick.complete(trump_suit)
+    return trick
